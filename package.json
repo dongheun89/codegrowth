@@ -1,7 +1,7 @@
 {
   "name": "codegrowth",
   "version": "0.1.0",
-  "description": "Notice when AI-assisted coding is growing your codebase too fast, and get suggestions for what to prune.",
+  "description": "See how fast your codebase is growing, and what you could cut. Claude Code plugin, CLI and GitHub Action.",
   "type": "module",
   "bin": {
     "codegrowth": "cli/codegrowth.js"
@@ -18,15 +18,20 @@
   },
   "scripts": {
     "test": "node --test",
-    "demo": "node scripts/build-demo.js"
+    "demo": "node scripts/build-demo.js",
+    "pack:check": "node scripts/check-pack.js",
+    "prepublishOnly": "npm test && node scripts/check-pack.js"
   },
   "keywords": [
     "claude-code",
-    "plugin",
+    "claude-code-plugin",
     "code-size",
+    "lines-of-code",
+    "code-metrics",
     "bloat",
     "dead-code",
-    "git"
+    "git",
+    "cli"
   ],
   "license": "MIT",
   "repository": {
@@ -37,5 +42,8 @@
   "bugs": {
     "url": "https://github.com/nolawi/codegrowth/issues"
   },
-  "author": "nolawi"
+  "author": "nolawi",
+  "publishConfig": {
+    "access": "public"
+  }
 }

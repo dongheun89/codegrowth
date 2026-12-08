@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- `npm run pack:check` and a CI job check what the npm package ships and that the packed CLI runs. A manual workflow publishes to npm from a release tag.
 - README section "What runs on your machine": the hooks, git commands, files written, and no network or credentials.
 - A logo and icon: a line that climbs, then drops after pruning. The README header, plugin icon, Pages favicon and social preview use it.
 - `session.maxPct`: warn when a session grows the code by more than a percentage of the codebase, so small and large repos get a fitting limit.
