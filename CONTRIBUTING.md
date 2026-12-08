@@ -35,6 +35,7 @@ To try the plugin in Claude Code from your checkout:
 ```sh
 claude --plugin-dir .            # load this checkout for one session; /reload-plugins after edits
 claude plugin validate . --strict   # what CI runs
+node scripts/check-plugin-folder.js # the plugin directory's file rules
 ```
 
 `evals/` holds a few `claude plugin eval` cases that check Claude picks the right skill. They call the model with your own credentials, so CI doesn't run them; run `claude plugin eval . --runs 3` before changing a skill's description.
