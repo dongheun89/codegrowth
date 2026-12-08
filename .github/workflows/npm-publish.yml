@@ -1,0 +1,28 @@
+name: Publish to npm
+
+# Manual only: Actions > Publish to npm > Run workflow, from a v* tag.
+# Needs an NPM_TOKEN repository secret (an npm automation token).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Tag matches package.json and plugin.json, and has a changelog section
+        run: node scripts/release-notes.js "$GITHUB_REF_NAME" > /dev/null
+      - run: npm test
+      - run: node scripts/check-pack.js
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -31,6 +31,17 @@ jobs:
           node cli/codegrowth.js snapshot
           node cli/codegrowth.js check
 
+  package:
+    name: npm package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # What npm publish would ship, and that the packed CLI runs.
+      - run: node scripts/check-pack.js
+
   plugin:
     name: validate plugin
     runs-on: ubuntu-latest
@@ -42,3 +53,19 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code
       # Checks the manifest, marketplace, skills, agent and hooks. No API calls.
       - run: claude plugin validate . --strict
+      # The plugin directory's file rules (count, sizes, binaries, names).
+      - run: node scripts/check-plugin-folder.js
+
+  changelog:
+    name: changelog
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Warns (doesn't fail) when shipped files change without a CHANGELOG.md line.
+      - run: node scripts/check-changelog.js "origin/${{ github.base_ref }}"
