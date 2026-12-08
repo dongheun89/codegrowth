@@ -12,8 +12,12 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/v')
     steps:
+      - name: Must run from a release tag
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        run: |
+          echo "::error::Run this workflow from a release tag: Run workflow > Use workflow from > Tags > vX.Y.Z. It was started from $GITHUB_REF. The tag must be newer than this workflow (added after v0.1.0)."
+          exit 1
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
