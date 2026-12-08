@@ -8,7 +8,7 @@
 
 **See how fast your codebase is growing, and what you could cut.**
 
-<a href="https://nolawi.github.io/codegrowth/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.svg"><img alt="Line chart of source, tests and docs + config over 10 weeks: steady growth, a spike during two agent-heavy weeks, then a drop after pruning" src="docs/hero-light.svg" width="720"></picture></a>
+[![Line chart of source, tests and docs + config over 10 weeks: steady growth, a spike during two agent-heavy weeks, then a drop after pruning](docs/hero-light.svg#gh-light-mode-only)](https://nolawi.github.io/codegrowth/)[![Line chart of source, tests and docs + config over 10 weeks: steady growth, a spike during two agent-heavy weeks, then a drop after pruning](docs/hero-dark.svg#gh-dark-mode-only)](https://nolawi.github.io/codegrowth/)
 
 <sub>Ten weeks of a small repo: steady growth, two agent-heavy weeks, then a cleanup. This is the chart codegrowth adds to your README. [Live demo →](https://nolawi.github.io/codegrowth/)</sub>
 
@@ -48,7 +48,7 @@ codegrowth shows you that growth while it's still easy to undo:
 
 ## Example output
 
-<img src="docs/demo.gif" alt="codegrowth snapshot, check and prune on a repo after two agent-heavy weeks: alerts for a 60% jump, duplicate files, copy-pasted blocks and six unused dependencies" width="720">
+![codegrowth snapshot, check and prune on a repo after two agent-heavy weeks: alerts for a 60% jump, duplicate files, copy-pasted blocks and six unused dependencies](docs/demo.gif)
 
 On [expressjs/express](https://github.com/expressjs/express) (216 files, 8 releases, about 0.2 s):
 
@@ -94,7 +94,15 @@ This repo's own block is at the [bottom of this page](#this-repo).
 | Session hooks | `SessionStart` records a baseline, `Stop` warns once you pass the limit, `SessionEnd` sums up. They only read files and git, print nothing at startup, and never block a session. |
 | Options | **Session line limit**, **Session warnings** and **Repos to skip** (folders where the hooks stay quiet). Set them with `/plugin configure codegrowth@codegrowth` or in `/config`. A repo can also set a limit in `.codegrowth.json`; the plugin option wins. `CODEGROWTH_DISABLE=1` in the environment turns the hooks off everywhere. |
 
-The plugin makes no network calls and sends nothing anywhere.
+### What runs on your machine
+
+- **Hooks.** On SessionStart, Stop and SessionEnd, Claude Code runs `node "${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js" hook <event>`. That is the same CLI that is in this repository, as readable source with no dependencies.
+- **Git, read-only.** The CLI runs `git log`, `show`, `ls-tree`, `cat-file`, `diff`, `ls-files`, `grep`, `for-each-ref` and `rev-parse` in the repository you're working in. It never commits, pushes or changes git state.
+- **Files it writes.** The hooks keep a small JSON baseline per session in the plugin data folder (`$CLAUDE_PLUGIN_DATA`), and remove it when the session ends. Files in your repo change only when you ask: `readme` writes the README block and `.codegrowth/*.svg`, and `init` writes `.codegrowth.json`. `prune` only suggests and never deletes or edits anything.
+- **Network.** None. The plugin makes no network requests, has no telemetry and sends nothing anywhere. `prune` checks whether tools like knip or vulture are on your PATH, but never runs or installs them.
+- **Credentials.** None. It reads no tokens or keys. The GitHub Action is separate from the plugin, and uses only the token you pass it in your workflow.
+
+See [SECURITY.md](SECURITY.md) for how to report a problem.
 
 ## CLI
 
@@ -209,15 +217,15 @@ codegrowth measuring itself, refreshed by its own GitHub Action:
 MIT
 
 <!-- codegrowth:start -->
-**Code size:** 5k lines (+649% since 6 h 13 min ago) · source 2.8k · tests 1.2k
+**Code size:** 5.1k lines (+655% since 15 hours ago) · source 2.8k · tests 1.2k
 
 <picture><source media="(prefers-color-scheme: dark)" srcset=".codegrowth/growth-dark.svg"><img alt="Code size over time by category" src=".codegrowth/growth-light.svg" width="720"></picture>
 
 | When | Source | Tests | Docs | Total |
 |:--|--:|--:|--:|--:|
-| 4 h 56 min ago | 2.5k | 1k | 453 | 4.4k (+24%) |
-| 4 hours ago | 2.6k | 1.1k | 475 | 4.7k (+5.9%) |
-| 30 min ago | 2.7k | 1.1k | 525 | 4.8k (+3.1%) |
-| 6 min ago | 2.7k | 1.2k | 529 | 4.9k (+1.7%) |
-| now | 2.8k | 1.2k | 532 | 5k (+2.5%) |
+| 12 h 7 min ago | 2.5k | 1.1k | 463 | 4.5k (+26%) |
+| 12 h 3 min ago | 2.7k | 1.1k | 481 | 4.7k (+5.4%) |
+| 9 hours ago | 2.7k | 1.1k | 527 | 4.9k (+2.8%) |
+| 8 hours ago | 2.7k | 1.2k | 530 | 5k (+2.1%) |
+| now | 2.8k | 1.2k | 559 | 5.1k (+2.3%) |
 <!-- codegrowth:end -->
