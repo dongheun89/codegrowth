@@ -75,3 +75,5 @@ By contributing, you agree that your contributions are licensed under the MIT Li
 3. Tag and push: `git tag vx.y.z && git push origin vx.y.z`.
 
 The Release workflow runs the tests, checks that the tag matches both manifests and has a changelog section, and publishes a GitHub release with that section as the notes. Users on the marketplace get the new version once `plugin.json` changes.
+
+To publish to npm, run the **Publish to npm** workflow from the Actions tab and pick the release tag (it needs an `NPM_TOKEN` secret). It checks the versions, runs the tests and `npm run pack:check`, then publishes with provenance. Nothing publishes to npm on its own.
