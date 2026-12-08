@@ -98,7 +98,7 @@ This repo's own block is at the [bottom of this page](#this-repo).
 
 | Where | Works? |
 |:--|:--|
-| Claude Code (macOS, Linux, Windows) | Yes: skills, agent and session hooks. Needs Node 20+ and git on your PATH. |
+| Claude Code (macOS, Linux, Windows) | Yes: skills, agent and session hooks. Needs Claude Code 2.1.328 or newer, and Node 20+ and git on your PATH. |
 | Cowork with a folder connected | The skills, when the folder is a git repo and Node is available. Session hooks are Claude Code only. |
 | claude.ai chat with no folder | No. There's no repo to measure, so the skills say so and suggest Claude Code. |
 | Anywhere else | The CLI and GitHub Action work without Claude. |
@@ -108,7 +108,7 @@ This repo's own block is at the [bottom of this page](#this-repo).
 - **Hooks.** On SessionStart, Stop and SessionEnd, Claude Code runs `node "${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js" hook <event>`. That is the same CLI that is in this repository, as readable source with no dependencies.
 - **Git, read-only.** The CLI runs `git log`, `show`, `ls-tree`, `cat-file`, `diff`, `ls-files`, `grep`, `for-each-ref` and `rev-parse` in the repository you're working in. It never commits, pushes or changes git state.
 - **Files it writes.** The hooks keep a small JSON baseline per session in the plugin data folder (`$CLAUDE_PLUGIN_DATA`), and remove it when the session ends. Files in your repo change only when you ask: `readme` writes the README block and `.codegrowth/*.svg`, and `init` writes `.codegrowth.json`. `prune` only suggests and never deletes or edits anything.
-- **Network.** None. The plugin makes no network requests, has no telemetry and sends nothing anywhere. `prune` checks whether tools like knip or vulture are on your PATH, but never runs or installs them.
+- **Network.** None. The plugin makes no network requests, has no telemetry and sends nothing anywhere. `plugin.json` declares this as an empty `network.hosts` list. `prune` checks whether tools like knip or vulture are on your PATH, but never runs or installs them.
 - **Credentials.** None. It reads no tokens or keys. The GitHub Action is separate from the plugin, and uses only the token you pass it in your workflow.
 
 See [SECURITY.md](SECURITY.md) for how to report a problem.
@@ -229,7 +229,7 @@ MIT
 **Code size:** 5.5k lines (+712% since first commit) · source 2.9k · tests 1.3k
 > ⚠️ Code grew +64% (+2.1k lines) since 1 day ago, above the 25% limit.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset=".codegrowth/growth-dark.svg"><img alt="Code size over time by category" src=".codegrowth/growth-light.svg" width="720"></picture>
+![Code size over time by category](.codegrowth/growth-light.svg#gh-light-mode-only)![Code size over time by category](.codegrowth/growth-dark.svg#gh-dark-mode-only)
 
 | When | Source | Tests | Docs | Total |
 |:--|--:|--:|--:|--:|

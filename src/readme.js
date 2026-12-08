@@ -29,7 +29,10 @@ export function renderBlock(snap, { rows = 5, sparkline = null, notes = [] } = {
   for (const n of notes) lines.push(`> ${n}`);
   if (sparkline) {
     lines.push('');
-    lines.push(`<picture><source media="(prefers-color-scheme: dark)" srcset="${sparkline.dark}"><img alt="Code size over time by category" src="${sparkline.light}" width="720"></picture>`);
+    // Markdown images with GitHub's #gh-*-mode-only fragments, not raw HTML,
+    // so the block renders anywhere Markdown does and plugin reviewers see no HTML.
+    const alt = 'Code size over time by category';
+    lines.push(`![${alt}](${sparkline.light}#gh-light-mode-only)![${alt}](${sparkline.dark}#gh-dark-mode-only)`);
   }
   lines.push('', `| ${label} | Source | Tests | Docs | Total |`, '|:--|--:|--:|--:|--:|');
   shown.forEach((p, i) => {
