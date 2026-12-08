@@ -1,7 +1,7 @@
 {
   "name": "codegrowth",
   "displayName": "codegrowth",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Notice when AI coding grows your codebase too fast: size history by source/tests/docs/deps, a README growth block, growth alerts, and a warning when a session adds too many lines.",
   "author": {
     "name": "nolawi",

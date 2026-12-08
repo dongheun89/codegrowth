@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-08
+
 ### Changed
 
 - The README chart is now a 720 x 220 line chart of source, tests and docs + config, with a legend, axis, end labels and the total, instead of a 32 px sparkline of the total.
@@ -39,7 +41,7 @@ From trial runs on flask, commander.js, glow and fastify:
 - Prune double-checks unused npm dependencies with `git grep`, so imports from build scripts and generated files count, and treats ESLint/Prettier/Stylelint plugins and configs as tooling.
 - Duplicate-file detection ignores dotfiles such as copied `.gitignore`s.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-08
 
 First release.
 
@@ -55,5 +57,6 @@ First release.
 - GitHub Action: scheduled README refresh, PR growth comments and alert checks.
 - CI on macOS, Linux and Windows with Node 20, 22 and 24.
 
-[Unreleased]: https://github.com/nolawi/codegrowth/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/nolawi/codegrowth/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/nolawi/codegrowth/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nolawi/codegrowth/releases/tag/v0.1.0

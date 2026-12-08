@@ -1,6 +1,6 @@
 {
   "name": "codegrowth",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "See how fast your codebase is growing, and what you could cut. Claude Code plugin, CLI and GitHub Action.",
   "type": "module",
   "bin": {
