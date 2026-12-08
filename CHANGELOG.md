@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The codegrowth block now shows its chart with Markdown images and GitHub's `#gh-light-mode-only` / `#gh-dark-mode-only` fragments instead of an HTML picture tag.
+- The plugin now needs Claude Code 2.1.328 or newer, because `plugin.json` uses the `network` field.
+
+### Added
+
+- `plugin.json` declares `network.hosts` as an empty list (the plugin makes no network requests) and a `privacyPolicyUrl` pointing at "What runs on your machine" in the README.
+
 ## [0.2.0] - 2026-12-08
 
 ### Changed

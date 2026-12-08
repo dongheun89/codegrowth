@@ -1,6 +1,6 @@
 // Dependency-free SVG chart of code size over time for the README block.
-// Two files are written (light and dark) and switched with <picture>,
-// which GitHub renders according to the reader's color scheme.
+// Two files are written (light and dark) and switched with GitHub's
+// #gh-light-mode-only / #gh-dark-mode-only image fragments.
 import { fmtNum, fmtPct, pctChange } from './format.js';
 
 // Series colors follow a validated categorical palette, stepped separately

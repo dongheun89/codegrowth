@@ -28,4 +28,6 @@ Draft answers for the Claude plugin directory's submission form, so submitting i
 
 - **Hooks:** `node "${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js" hook <event>` on SessionStart, Stop and SessionEnd. Plain readable JavaScript, no dependencies, no lockfile, no package launchers.
 - **Behavior:** read-only git commands, no network, no credentials. See "What runs on your machine" in the README.
+- **Privacy policy:** https://github.com/nolawi/codegrowth#what-runs-on-your-machine (also `privacyPolicyUrl` in plugin.json).
+- **Needs:** Claude Code 2.1.328 or newer (plugin.json declares `network.hosts`), plus Node 20+ and git on PATH.
 - **Files:** checked in CI by `scripts/check-plugin-folder.js` against the directory's file rules.

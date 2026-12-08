@@ -27,7 +27,8 @@ test('block stays compact: at most 15 lines and 5 columns', () => {
   assert.equal(ls[ls.length - 1], END);
   for (const l of ls.filter((x) => x.startsWith('|'))) assert.equal(l.split('|').length - 2, 5);
   assert.match(ls[1], /^\*\*Code size:\*\* 2\.3k lines \(\+83%? since 2026-01-01\) · source 1\.7k · tests 550 · 12 deps$/);
-  assert.match(block, /prefers-color-scheme: dark/);
+  assert.match(block, /#gh-light-mode-only\)!\[.*#gh-dark-mode-only\)$/m);
+  assert.doesNotMatch(block, /<picture|<img|<source/);
 });
 
 test('upsert appends, then replaces in place, preserving surrounding text and CRLF', () => {
@@ -115,6 +116,6 @@ test('svg paths are relative to the markdown file', async () => {
     r.commit(T0, { 'docs/STATS.md': '# Stats\n', 'a.py': lines(10) });
     r.commit(T0 + 7 * DAY, { 'b.py': lines(10) });
     await run(['readme', '--file', 'docs/STATS.md'], r.dir);
-    assert.match(readFileSync(join(r.dir, 'docs', 'STATS.md'), 'utf8'), /src="\.\.\/\.codegrowth\/growth-light\.svg"/);
+    assert.match(readFileSync(join(r.dir, 'docs', 'STATS.md'), 'utf8'), /\]\(\.\.\/\.codegrowth\/growth-light\.svg#gh-light-mode-only\)/);
   } finally { r.cleanup(); }
 });
