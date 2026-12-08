@@ -1,4 +1,4 @@
-# codegrowth
+# ![codegrowth](assets/brand/logo-light.svg#gh-light-mode-only)![codegrowth](assets/brand/logo-dark.svg#gh-dark-mode-only)
 
 [![CI](https://github.com/nolawi/codegrowth/actions/workflows/ci.yml/badge.svg)](https://github.com/nolawi/codegrowth/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
