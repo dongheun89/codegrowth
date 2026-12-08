@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Release tests cover mismatched manifest versions and missing changelog sections (#40).
 - The Release workflow moves a `stable` tag to each release, for the plugin directory to track.
 - The skills say plainly when there's no shell or git repo to measure (for example in a chat with no folder), and the README lists where codegrowth works.
 - CI checks the repo against the Claude plugin directory's file rules, and warns when a PR changes shipped files without a CHANGELOG.md line.
