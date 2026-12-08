@@ -1,10 +1,16 @@
 name: Release
 
-# Push a version tag (git tag v0.1.0 && git push origin v0.1.0) to publish a
-# GitHub release with that version's CHANGELOG.md section as its notes.
+# Two ways to release:
+# - Actions > Release > Run workflow (from main): tags the current commit as
+#   v<version from package.json>, then publishes the release. No local git needed.
+#   If that tag already exists, it only makes sure the release exists and moves
+#   `stable` to it, so it's also the button for "point stable at the latest release".
+# - Or push a version tag yourself: git tag v0.2.0 && git push origin v0.2.0
+# Either way the release notes are that version's CHANGELOG.md section.
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,16 +25,41 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Work out the tag
+        id: tag
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$GITHUB_REF" != "refs/heads/main" ]; then echo "::error::Run Release from main."; exit 1; fi
+            tag="v$(node -p "require('./package.json').version")"
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+              echo "$tag already exists: not tagging again, only checking the release and moving stable."
+              echo "exists=true" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            tag="$GITHUB_REF_NAME"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - run: npm test
       - name: Release notes from CHANGELOG.md (also checks package.json and plugin.json versions)
-        run: node scripts/release-notes.js "$GITHUB_REF_NAME" > release-notes.md
+        run: node scripts/release-notes.js "${{ steps.tag.outputs.tag }}" > release-notes.md
+      - name: Create the tag (when run from the Actions tab)
+        if: github.event_name == 'workflow_dispatch' && steps.tag.outputs.exists != 'true'
+        run: |
+          git tag "${{ steps.tag.outputs.tag }}"
+          git push origin "refs/tags/${{ steps.tag.outputs.tag }}"
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag
+        run: |
+          tag="${{ steps.tag.outputs.tag }}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "The $tag release already exists (made by hand?), leaving it as it is."
+          else
+            gh release create "$tag" --title "$tag" --notes-file release-notes.md --verify-tag
+          fi
       # The Claude plugin directory follows the `stable` tag, so users get
       # released versions only, never work in progress on main.
       - name: Move the stable tag to this release
         run: |
-          git tag -f stable "$GITHUB_REF_NAME^{commit}"
+          git tag -f stable "${{ steps.tag.outputs.tag }}^{commit}"
           git push -f origin refs/tags/stable

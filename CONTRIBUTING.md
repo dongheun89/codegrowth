@@ -73,7 +73,7 @@ By contributing, you agree that your contributions are licensed under the MIT Li
 
 1. Move the `## [Unreleased]` entries into a new `## [x.y.z] - YYYY-MM-DD` section in `CHANGELOG.md`.
 2. Set the same version in `package.json` and `.claude-plugin/plugin.json`, and merge that to `main`.
-3. Tag and push: `git tag vx.y.z && git push origin vx.y.z`.
+3. Run **Release** from the Actions tab on `main` (it tags the commit as `v` + the package.json version), or tag and push yourself: `git tag vx.y.z && git push origin vx.y.z`.
 
 The Release workflow runs the tests, checks that the tag matches both manifests and has a changelog section, and publishes a GitHub release with that section as the notes. It then moves the `stable` tag to the release. The Claude plugin directory tracks `stable`, so directory users only get released versions. Users of the self-hosted marketplace (`/plugin marketplace add nolawi/codegrowth`) follow `main` and get the new version once `plugin.json` changes.
 
