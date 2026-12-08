@@ -8,7 +8,7 @@ Draft answers for the Claude plugin directory's submission form, so submitting i
 | --- | --- |
 | Repository | `nolawi/codegrowth` |
 | Plugin path | (empty: the plugin is the repository root) |
-| Branch or tag | See #87. Default branch `main` unless we move to a tag. |
+| Branch or tag | `stable`. The Release workflow moves it to each `v*` release, so the directory only sees released versions (#87). |
 
 ## Data handling
 
