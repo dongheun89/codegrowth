@@ -94,6 +94,15 @@ This repo's own block is at the [bottom of this page](#this-repo).
 | Session hooks | `SessionStart` records a baseline, `Stop` warns once you pass the limit, `SessionEnd` sums up. They only read files and git, print nothing at startup, and never block a session. |
 | Options | **Session line limit**, **Session warnings** and **Repos to skip** (folders where the hooks stay quiet). Set them with `/plugin configure codegrowth@codegrowth` or in `/config`. A repo can also set a limit in `.codegrowth.json`; the plugin option wins. `CODEGROWTH_DISABLE=1` in the environment turns the hooks off everywhere. |
 
+### Where it works
+
+| Where | Works? |
+|:--|:--|
+| Claude Code (macOS, Linux, Windows) | Yes: skills, agent and session hooks. Needs Node 20+ and git on your PATH. |
+| Cowork with a folder connected | The skills, when the folder is a git repo and Node is available. Session hooks are Claude Code only. |
+| claude.ai chat with no folder | No. There's no repo to measure, so the skills say so and suggest Claude Code. |
+| Anywhere else | The CLI and GitHub Action work without Claude. |
+
 ### What runs on your machine
 
 - **Hooks.** On SessionStart, Stop and SessionEnd, Claude Code runs `node "${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js" hook <event>`. That is the same CLI that is in this repository, as readable source with no dependencies.
@@ -217,15 +226,15 @@ codegrowth measuring itself, refreshed by its own GitHub Action:
 MIT
 
 <!-- codegrowth:start -->
-**Code size:** 5.1k lines (+655% since 15 hours ago) · source 2.8k · tests 1.2k
+**Code size:** 5.4k lines (+694% since 15 hours ago) · source 2.9k · tests 1.3k
 
 <picture><source media="(prefers-color-scheme: dark)" srcset=".codegrowth/growth-dark.svg"><img alt="Code size over time by category" src=".codegrowth/growth-light.svg" width="720"></picture>
 
 | When | Source | Tests | Docs | Total |
 |:--|--:|--:|--:|--:|
-| 12 h 7 min ago | 2.5k | 1.1k | 463 | 4.5k (+26%) |
-| 12 h 3 min ago | 2.7k | 1.1k | 481 | 4.7k (+5.4%) |
-| 9 hours ago | 2.7k | 1.1k | 527 | 4.9k (+2.8%) |
-| 8 hours ago | 2.7k | 1.2k | 530 | 5k (+2.1%) |
-| now | 2.8k | 1.2k | 559 | 5.1k (+2.3%) |
+| 12 h 10 min ago | 2.5k | 1.1k | 463 | 4.5k (+25%) |
+| 12 h ago | 2.7k | 1.1k | 525 | 4.8k (+7.4%) |
+| 9 hours ago | 2.7k | 1.2k | 528 | 4.9k (+1.5%) |
+| 8 hours ago | 2.8k | 1.2k | 532 | 5k (+2.9%) |
+| now | 2.9k | 1.3k | 564 | 5.4k (+6.1%) |
 <!-- codegrowth:end -->

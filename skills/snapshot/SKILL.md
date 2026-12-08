@@ -14,6 +14,10 @@ node "${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js" <command> [options]
 
 Arguments from the user: `$ARGUMENTS`
 
+## Before you start
+
+This needs a shell, Node 20 or newer, and a local git repository. That means Claude Code, or Cowork with a folder connected. If there is no shell or no repository here (for example, a chat with no folder), don't try to work around it: tell the user in one line that codegrowth measures a local git repo, and that they can run it in Claude Code inside their project. If the CLI says `not a git repository`, ask which folder holds their repo.
+
 ## Steps
 
 1. Run `snapshot` with any `--by` / `--points` options the user gave. It reads git history only (no checkout) and prints a table of lines per category at up to 8 points.
