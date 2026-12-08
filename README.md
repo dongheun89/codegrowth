@@ -94,6 +94,15 @@ This repo's own block is at the [bottom of this page](#this-repo).
 | Session hooks | `SessionStart` records a baseline, `Stop` warns once you pass the limit, `SessionEnd` sums up. They only read files and git, print nothing at startup, and never block a session. |
 | Options | **Session line limit**, **Session warnings** and **Repos to skip** (folders where the hooks stay quiet). Set them with `/plugin configure codegrowth@codegrowth` or in `/config`. A repo can also set a limit in `.codegrowth.json`; the plugin option wins. `CODEGROWTH_DISABLE=1` in the environment turns the hooks off everywhere. |
 
+### Where it works
+
+| Where | Works? |
+|:--|:--|
+| Claude Code (macOS, Linux, Windows) | Yes: skills, agent and session hooks. Needs Node 20+ and git on your PATH. |
+| Cowork with a folder connected | The skills, when the folder is a git repo and Node is available. Session hooks are Claude Code only. |
+| claude.ai chat with no folder | No. There's no repo to measure, so the skills say so and suggest Claude Code. |
+| Anywhere else | The CLI and GitHub Action work without Claude. |
+
 ### What runs on your machine
 
 - **Hooks.** On SessionStart, Stop and SessionEnd, Claude Code runs `node "${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js" hook <event>`. That is the same CLI that is in this repository, as readable source with no dependencies.
