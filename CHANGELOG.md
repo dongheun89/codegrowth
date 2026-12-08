@@ -11,6 +11,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Added
 
 - The skills say plainly when there's no shell or git repo to measure (for example in a chat with no folder), and the README lists where codegrowth works.
+- CI checks the repo against the Claude plugin directory's file rules, and warns when a PR changes shipped files without a CHANGELOG.md line.
 - `npm run pack:check` and a CI job check what the npm package ships and that the packed CLI runs. A manual workflow publishes to npm from a release tag.
 - README section "What runs on your machine": the hooks, git commands, files written, and no network or credentials.
 - A logo and icon: a line that climbs, then drops after pruning. The README header, plugin icon, Pages favicon and social preview use it.
