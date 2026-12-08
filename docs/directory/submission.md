@@ -21,7 +21,7 @@ Draft answers for the Claude plugin directory's submission form, so submitting i
 
 ## Compliance
 
-- Contact email: owner to confirm.
+- Contact email: nolpetros@gmail.com
 - Four acknowledgements: owner to read and accept in the form.
 
 ## What reviewers will see
