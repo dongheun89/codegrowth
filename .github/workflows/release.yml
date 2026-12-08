@@ -26,3 +26,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag
+      # The Claude plugin directory follows the `stable` tag, so users get
+      # released versions only, never work in progress on main.
+      - name: Move the stable tag to this release
+        run: |
+          git tag -f stable "$GITHUB_REF_NAME^{commit}"
+          git push -f origin refs/tags/stable
