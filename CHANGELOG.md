@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- README section "What runs on your machine": the hooks, git commands, files written, and no network or credentials.
 - A logo and icon: a line that climbs, then drops after pruning. The README header, plugin icon, Pages favicon and social preview use it.
 - `session.maxPct`: warn when a session grows the code by more than a percentage of the codebase, so small and large repos get a fitting limit.
 - On an interactive terminal, the CLI shows a short "measuring 8 points..." line while it works, then erases it.
