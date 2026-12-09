@@ -11,6 +11,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- The demo site has a light/dark toggle (follows the system setting until you pick one, then remembers it), the logo in a header, a favicon, search and social meta tags (canonical, Open Graph, Twitter card, JSON-LD), `robots.txt`, `sitemap.xml`, and accessibility fixes (skip link, landmarks, focus outlines, link contrast).
 - `plugin.json` declares `network.hosts` as an empty list (the plugin makes no network requests) and a `privacyPolicyUrl` pointing at "What runs on your machine" in the README.
 
 ## [0.2.0] - 2026-12-08
