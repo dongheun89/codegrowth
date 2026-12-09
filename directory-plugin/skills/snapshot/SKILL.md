@@ -19,7 +19,7 @@ Check that the tool is there with `codegrowth --version`. If the command isn't f
 - codegrowth needs its command-line tool, which comes from npm: https://www.npmjs.com/package/codegrowth (it needs Node 20 or newer, from https://nodejs.org/).
 - Once it's installed, they can ask again.
 
-Don't install it yourself and don't try other ways to run it. If it prints `codegrowth needs Node 20 or newer`, pass that on with the nodejs.org link and stop.
+Don't install it yourself and don't try other ways to run it. If it prints `codegrowth needs Node 20 or newer`, tell the user that, with the nodejs.org link, and stop.
 
 ## Steps
 
@@ -31,10 +31,10 @@ Don't install it yourself and don't try other ways to run it. If it prints `code
    - which category grew fastest (for example, tests growing much faster than source)
    - each alert in plain words, naming the directory or files involved
    - if there are alerts, suggest `/codegrowth:prune` to look for what to cut
-4. **Offer the README chart.** If `readme.block` is `missing`, `readme.offer` is true, and the user didn't already pass `readme`, end your report with one question: "Add this chart to your README? It writes a short block to <file> and two small SVGs in `.codegrowth/`." Ask it once, and do nothing until they answer.
+4. **Offer the README chart.** If `readme.block` is `missing`, `readme.offer` is true, and the user didn't already ask for `readme`, end your report with one question: "Add this chart to your README? It writes a short block to <file> and two small SVGs in `.codegrowth/`." Ask it once, and do nothing until they answer.
    - On yes, do step 5.
    - On no, run `codegrowth readme --decline`. It writes no block and saves `"readme": { "offer": false }` to `.codegrowth.json`, so you won't ask again in this repo. Tell the user in one line that it saved that setting.
-5. If the arguments include `readme`, the user asked for the README block, or they said yes in step 4, run `codegrowth readme` (pass `--file <path>` if they named a markdown file, `--no-svg` if they don't want images). It writes a short block between `<!-- codegrowth:start -->` and `<!-- codegrowth:end -->`, and a light/dark growth chart (SVG) in `.codegrowth/`. Show the user the block and list the files it changed. Do not commit unless the user asks. Then mention once that the GitHub Action can keep the chart fresh (see "GitHub Action" in the codegrowth docs), but don't add a workflow unless they ask.
+5. If the arguments include `readme`, the user asked for the README block, or they said yes in step 4, run `codegrowth readme` (add `--file <path>` if they named a markdown file, `--no-svg` if they don't want images). It writes a short block between `<!-- codegrowth:start -->` and `<!-- codegrowth:end -->`, and a light/dark growth chart (SVG) in `.codegrowth/`. Show the user the block and list the files it changed. Do not commit unless the user asks. Then mention once that the GitHub Action can keep the chart fresh (see "GitHub Action" in the codegrowth docs), but don't add a workflow unless they ask.
 
 ## Notes
 
