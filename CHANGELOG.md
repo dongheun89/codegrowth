@@ -11,6 +11,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- A usage guide, `docs/usage.md`, for the plugin, npx, devDependency and the GitHub Action, with examples for Angular, a Node/TypeScript library, Python or Go, and a monorepo. The README's CLI section now uses `npx codegrowth` (#121).
 - The demo site has a light/dark toggle (follows the system setting until you pick one, then remembers it), the logo in a header, a favicon, search and social meta tags (canonical, Open Graph, Twitter card, JSON-LD), `robots.txt`, `sitemap.xml`, and accessibility fixes (skip link, landmarks, focus outlines, link contrast).
 - `plugin.json` declares `network.hosts` as an empty list (the plugin makes no network requests) and a `privacyPolicyUrl` pointing at "What runs on your machine" in the README.
 
