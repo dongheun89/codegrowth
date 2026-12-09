@@ -1,0 +1,30 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { checkNode, NODE_MESSAGE } from '../src/node-check.js';
+
+const sink = () => { const s = { text: '', write: (t) => { s.text += t; } }; return s; };
+
+test('Node 20 and newer run normally', () => {
+  for (const v of ['20.0.0', '22.11.0', '24.1.0']) assert.equal(checkNode(['snapshot'], v, sink()), null);
+});
+
+test('an old Node gets one clear line for commands a person runs', () => {
+  const err = sink();
+  assert.equal(checkNode(['snapshot'], '18.19.0', err), 1);
+  assert.equal(err.text, `${NODE_MESSAGE} (this is Node 18.19.0).\n`);
+  assert.match(err.text, /Node 20 or newer.*https:\/\/nodejs\.org\//);
+});
+
+test('session hooks stay silent on an old Node', () => {
+  const err = sink();
+  assert.equal(checkNode(['hook', 'stop'], '16.20.2', err), 0);
+  assert.equal(err.text, '');
+});
+
+test('hooks exit 0 even when node is missing, so a session never sees a hook error', () => {
+  const hooks = JSON.parse(readFileSync(new URL('../hooks/hooks.json', import.meta.url), 'utf8')).hooks;
+  const commands = Object.values(hooks).flatMap((groups) => groups.flatMap((g) => g.hooks.map((h) => h.command)));
+  assert.equal(commands.length, 3);
+  for (const c of commands) assert.match(c, /^node "\$\{CLAUDE_PLUGIN_ROOT\}\/cli\/codegrowth\.js" hook [a-z-]+; exit 0$/);
+});
