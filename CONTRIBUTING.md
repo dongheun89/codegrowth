@@ -20,11 +20,9 @@ For a false positive in `prune`, say which file or dependency was flagged and ho
 
 ## Development
 
-You need Node 20 or newer and git. There are no dependencies to install.
+You need Node 20 or newer and git. There are no dependencies to install. Clone this repository, then from its folder:
 
 ```sh
-git clone https://github.com/nolawi/codegrowth
-cd codegrowth
 npm test                                  # all tests
 node --test test/prune.test.js            # one file
 node cli/codegrowth.js snapshot           # run the CLI on this repo
@@ -38,7 +36,7 @@ claude plugin validate . --strict   # what CI runs
 node scripts/check-plugin-folder.js # the plugin directory's file rules
 ```
 
-`evals/` holds a few `claude plugin eval` cases that check Claude picks the right skill. They call the model with your own credentials, so CI doesn't run them; run `claude plugin eval . --runs 3` before changing a skill's description.
+`evals/` holds a few cases that check Claude picks the right skill. They call the model with your own credentials, so CI doesn't run them. Run them before changing a skill's description; `evals/README.md` has the command.
 
 ### Where things live
 
