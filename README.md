@@ -117,7 +117,7 @@ This repo's own block is at the [bottom of this page](#this-repo).
 
 | Where | Works? |
 |:--|:--|
-| Claude Code (macOS, Linux, Windows) | Yes: skills, agent and session hooks. Needs Node 20+ and git on your PATH. Without Node 20+, the hooks stay silent and the skills tell you to install it from [nodejs.org](https://nodejs.org/). |
+| Claude Code (macOS, Linux, Windows) | Yes: skills, agent and session hooks. Needs Node 20+ and git on your PATH. On an older Node the hooks stay silent, and the skills tell you to install Node 20+ from [nodejs.org](https://nodejs.org/). |
 | Claude Code on the web (cloud sessions) | Yes, once you add the plugin to your claude.ai account. A repo's `.claude/settings.json` doesn't install it there. See [the usage guide](docs/usage.md#claude-code-on-the-web). |
 | Cowork with a folder connected | The skills, when the folder is a git repo and Node is available. Session hooks are Claude Code only. |
 | claude.ai chat with no folder | No. There's no repo to measure, so the skills say so and suggest Claude Code. |
@@ -125,7 +125,7 @@ This repo's own block is at the [bottom of this page](#this-repo).
 
 ### What runs on your machine
 
-- **Hooks.** On SessionStart, Stop and SessionEnd, Claude Code runs `node "${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js" hook <event>`. That is the same CLI that is in this repository, as readable source with no dependencies.
+- **Hooks.** On SessionStart, Stop and SessionEnd, Claude Code starts `node` directly (no shell) with the arguments `${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js hook <event>`. That is the same CLI that is in this repository, as readable source with no dependencies.
 - **Git, read-only.** The CLI runs `git log`, `show`, `ls-tree`, `cat-file`, `diff`, `ls-files`, `grep`, `for-each-ref` and `rev-parse` in the repository you're working in. It never commits, pushes or changes git state.
 - **Files it writes.** The hooks keep a small JSON baseline per session in the plugin data folder (`$CLAUDE_PLUGIN_DATA`), and remove it when the session ends. Files in your repo change only when you ask: `readme` writes the README block and `.codegrowth/*.svg`, and `init` writes `.codegrowth.json`. `prune` only suggests and never deletes or edits anything.
 - **Network.** None. The plugin makes no network requests, has no telemetry and sends nothing anywhere. `prune` checks whether tools like knip or vulture are on your PATH, but never runs or installs them.

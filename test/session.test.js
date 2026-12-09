@@ -160,8 +160,9 @@ test('plugin manifest, marketplace and hooks are well-formed', () => {
   assert.equal(market.plugins[0].source, './');
   const hooks = read('hooks/hooks.json').hooks;
   for (const ev of ['SessionStart', 'Stop', 'SessionEnd']) {
-    const cmd = hooks[ev][0].hooks[0].command;
-    assert.match(cmd, /\$\{CLAUDE_PLUGIN_ROOT\}\/cli\/codegrowth\.js" hook /);
+    const h = hooks[ev][0].hooks[0];
+    assert.equal(h.command, 'node');
+    assert.deepEqual(h.args.slice(0, 2), ['${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js', 'hook']);
   }
   const skill = readFileSync(join(ROOT, 'skills/snapshot/SKILL.md'), 'utf8');
   assert.match(skill, /^---\r?\ndescription: .+\r?\n/);
