@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 
 - `plugin.json` no longer has the `network` field. Claude Code only lists it during validation and doesn't enforce it, and the plugin directory flags it as unknown. The plugin makes no network requests either way, and it no longer needs Claude Code 2.1.328 or newer (#137).
+- The session hooks are written as `command` + `args` (`node` with the script path and event as separate arguments) instead of one line of shell text, so no shell is involved and paths with spaces or quotes are safe (#131).
 - Two tests no longer name the repo's image files: the demo test checks whatever icons and preview images the page links to, and a file-rules test uses a made-up GIF path (#135).
 
 ### Added
@@ -17,8 +18,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Cleared the plugin directory's "may use a credential" findings, which were false positives: the snapshot skills no longer use the word "pass" near a link, and the demo page's theme setting constant is renamed so it doesn't read as a key (#136).
 - Quote the prune skill description so the plugin directory reads it as a single value (#139).
-
-- Without Node 20 or newer, the session hooks now stay silent instead of showing a hook error, and the skills and CLI say "codegrowth needs Node 20 or newer" with a link to nodejs.org (#32).
+- On a Node older than 20, the session hooks now stay silent, and the skills and CLI say "codegrowth needs Node 20 or newer" with a link to nodejs.org (#32).
 
 ## [0.2.1] - 2026-12-09
 

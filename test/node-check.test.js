@@ -22,9 +22,14 @@ test('session hooks stay silent on an old Node', () => {
   assert.equal(err.text, '');
 });
 
-test('hooks exit 0 even when node is missing, so a session never sees a hook error', () => {
+test('hooks run node directly with command + args (no shell string)', () => {
   const hooks = JSON.parse(readFileSync(new URL('../hooks/hooks.json', import.meta.url), 'utf8')).hooks;
-  const commands = Object.values(hooks).flatMap((groups) => groups.flatMap((g) => g.hooks.map((h) => h.command)));
-  assert.equal(commands.length, 3);
-  for (const c of commands) assert.match(c, /^node "\$\{CLAUDE_PLUGIN_ROOT\}\/cli\/codegrowth\.js" hook [a-z-]+; exit 0$/);
+  const handlers = Object.entries(hooks).flatMap(([event, groups]) => groups.flatMap((g) => g.hooks.map((h) => ({ event, ...h }))));
+  assert.equal(handlers.length, 3);
+  const events = { SessionStart: 'session-start', Stop: 'stop', SessionEnd: 'session-end' };
+  for (const h of handlers) {
+    assert.equal(h.type, 'command');
+    assert.equal(h.command, 'node');
+    assert.deepEqual(h.args, ['${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js', 'hook', events[h.event]]);
+  }
 });
