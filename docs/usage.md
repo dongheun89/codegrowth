@@ -47,7 +47,7 @@ Everything needs git and Node 20 or newer (from [nodejs.org](https://nodejs.org/
 /plugin install codegrowth@codegrowth
 ```
 
-This needs Claude Code 2.1.328 or newer. After installing:
+After installing:
 
 | Use | How |
 |:--|:--|

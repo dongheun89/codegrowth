@@ -28,9 +28,10 @@ test('demo page is built from real output and tells the intended story', () => {
   }
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.ok(ld['@graph'].some((n) => n['@type'] === 'SoftwareApplication' && n.name === 'codegrowth'));
-  for (const f of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'social-preview.png']) {
-    assert.ok(existsSync(new URL(`../docs/${f}`, import.meta.url)), `docs/${f} is missing`);
-  }
+  // Every icon and preview image the page links to is in docs/.
+  const linked = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"|<meta property="og:image" content="https:\/\/nolawi\.github\.io\/codegrowth\/([^"]+)"/g)].map((m) => m[1] || m[2]);
+  assert.ok(linked.length >= 3, `expected the favicons and social preview, found ${linked.join(', ')}`);
+  for (const f of linked) assert.ok(existsSync(new URL(`../docs/${f}`, import.meta.url)), `docs/${f} is missing`);
 
   for (const [name, content] of Object.entries(demoFiles(data))) {
     const committed = readFileSync(new URL(`../docs/${name}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
