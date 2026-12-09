@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { checkFolder } from '../scripts/check-plugin-folder.js';
 import { changelogWarning } from '../scripts/check-changelog.js';
 
@@ -29,4 +30,11 @@ test('changelog check: warns only when shipped files change without CHANGELOG.md
   assert.equal(changelogWarning(['src/cli.js', 'CHANGELOG.md']), null);
   assert.equal(changelogWarning(['README.md', 'test/x.test.js', '.github/workflows/ci.yml']), null);
   assert.match(changelogWarning(['skills/a/SKILL.md', 'hooks/hooks.json', '.claude-plugin/plugin.json', 'cli/codegrowth.js']), /4 shipped files .*, \.\.\.\)/);
+});
+
+test('prune skill description is a quoted scalar', () => {
+  const skill = readFileSync(new URL('../skills/prune/SKILL.md', import.meta.url), 'utf8');
+  const [, frontmatter] = skill.split(/^---\r?$/m);
+  const description = frontmatter.match(/^description: (.+)$/m)?.[1];
+  assert.match(JSON.parse(description), /\("tree shake"\): duplicate files/);
 });
