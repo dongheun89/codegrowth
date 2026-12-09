@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- `docs/demo.gif` is re-encoded (same frames and timing, 15% smaller), and `CHANGELOG.md` and `CONTRIBUTING.md` no longer spell out commands that the plugin directory's scanner reads as download-and-run (#138).
 - Without Node 20 or newer, the session hooks now stay silent instead of showing a hook error, and the skills and CLI say "codegrowth needs Node 20 or newer" with a link to nodejs.org (#32).
 
 ## [0.2.1] - 2026-12-09
@@ -48,7 +49,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `snapshot` prints a one-line sparkline of the total (for example `▁▃▅▆▇█`) before the summary.
 - Plugin options `session_max_lines` and `session_warnings` (set them in `/plugin configure` or `/config`).
 - `prune-checker` agent that verifies prune candidates in its own context.
-- `claude plugin eval` cases for skill triggering, and `claude plugin validate --strict` in CI.
+- Skill-triggering eval cases in `evals/` (how to run them is in `evals/README.md`), and strict plugin validation in CI.
 - Clearer README, CONTRIBUTING and issue templates (bug reports ask where it happened and which version; false positives ask which check).
 
 ### Fixed
