@@ -1,0 +1,85 @@
+// The skills-only plugin in directory-plugin/ is what the Claude plugin
+// directory lists. Accounts that aren't a Verified organization can only ship
+// Markdown, text, JSON, YAML and images there, with tool grants limited to
+// Read, Grep, Glob and LS, so these tests keep it inside those rules and in
+// step with the full plugin.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DIR = join(ROOT, 'directory-plugin');
+const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+
+function walk(dir, base = '') {
+  return readdirSync(dir).flatMap((name) => {
+    const rel = base ? `${base}/${name}` : name;
+    return statSync(join(dir, name)).isDirectory() ? walk(join(dir, name), rel) : [rel];
+  });
+}
+const files = walk(DIR);
+const TEXT = new Set(['.md', '.json', '.yaml', '.yml', '.txt', '']);
+const IMAGE = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico']);
+
+test('directory plugin ships only text and images', () => {
+  for (const f of files) {
+    const ext = extname(f).toLowerCase();
+    assert.ok(TEXT.has(ext) || IMAGE.has(ext), `${f}: not Markdown, text, JSON, YAML or an image`);
+    assert.ok(!/(^|\/)(hooks|bin|node_modules)(\/|$)/.test(f), `${f}: folder the directory refuses`);
+    assert.ok(!/(^|\/)(claude|claude\.local|agents)\.md$/i.test(f) || f.startsWith('agents/'), `${f}: reserved name`);
+    if (TEXT.has(ext)) assert.ok(!read(`directory-plugin/${f}`).startsWith('#!'), `${f}: starts with #!`);
+  }
+  const textBytes = files.filter((f) => !IMAGE.has(extname(f).toLowerCase())).reduce((n, f) => n + statSync(join(DIR, f)).size, 0);
+  assert.ok(textBytes < 500 * 1024, `non-image files are ${textBytes} bytes; the limit is 500 KiB`);
+});
+
+test('directory plugin grants only Read, Grep, Glob and LS', () => {
+  for (const f of files.filter((f) => f.endsWith('.md'))) {
+    const front = read(`directory-plugin/${f}`).match(/^---\n([\s\S]*?)\n---/);
+    if (!front) continue;
+    for (const key of ['allowed-tools', 'tools']) {
+      const line = front[1].match(new RegExp(`^${key}:\\s*(.*)$`, 'm'));
+      if (!line) continue;
+      for (const tool of line[1].split(',').map((s) => s.trim())) {
+        assert.ok(['Read', 'Grep', 'Glob', 'LS'].includes(tool), `${f}: ${key} has ${tool}`);
+      }
+    }
+    assert.ok(!/^\s*(hooks|mcpServers):/m.test(front[1]), `${f}: hooks or mcpServers in frontmatter`);
+  }
+});
+
+test('directory plugin text has no launchers, plugin-root paths or download-and-run lines', () => {
+  const bad = /\bnpx\b|\buvx\b|\bpipx\b|\bbunx?\b|\bcurl\b|\bwget\b|\|\s*(ba|z)?sh\b|\biex\b|\beval\b|CLAUDE_PLUGIN_ROOT|\bnpm (i|install|ci)\b/i;
+  for (const f of files.filter((f) => TEXT.has(extname(f).toLowerCase()))) {
+    const text = read(`directory-plugin/${f}`);
+    const hit = text.split('\n').find((l) => bad.test(l));
+    assert.equal(hit, undefined, `${f}: ${hit}`);
+  }
+});
+
+test('directory plugin manifest uses only allowed fields and matches the release version', () => {
+  const plugin = JSON.parse(read('directory-plugin/.claude-plugin/plugin.json'));
+  const allowed = new Set(['name', 'displayName', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords', 'privacyPolicyUrl', 'icon', 'categories', 'tags', 'contributors']);
+  for (const key of Object.keys(plugin)) assert.ok(allowed.has(key), `plugin.json: ${key}`);
+  assert.equal(plugin.name, 'codegrowth');
+  assert.equal(plugin.version, JSON.parse(read('package.json')).version);
+  assert.equal(plugin.version, JSON.parse(read('.claude-plugin/plugin.json')).version);
+  assert.deepEqual(readFileSync(join(DIR, '.claude-plugin/icon.png')), readFileSync(join(ROOT, '.claude-plugin/icon.png')));
+});
+
+test('directory plugin has the same skills and agents as the full plugin', () => {
+  const names = (base, sub) => readdirSync(join(ROOT, base, sub)).sort();
+  assert.deepEqual(names('directory-plugin', 'skills'), names('', 'skills'));
+  assert.deepEqual(names('directory-plugin', 'agents'), names('', 'agents'));
+  for (const skill of names('', 'skills')) {
+    const desc = (p) => read(p).match(/^description: "?(.*?)"?$/m)[1];
+    // Same trigger words, so the directory version is picked for the same asks.
+    const words = (s) => new Set(s.toLowerCase().match(/[a-z]{5,}/g));
+    const full = words(desc(`skills/${skill}/SKILL.md`));
+    const dir = words(desc(`directory-plugin/skills/${skill}/SKILL.md`));
+    const missing = [...full].filter((w) => !dir.has(w));
+    assert.ok(missing.length <= 2, `skills/${skill} description words missing from the directory copy: ${missing.join(', ')}`);
+  }
+});

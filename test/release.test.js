@@ -35,7 +35,7 @@ test('the current version has a CHANGELOG section and matching manifests', () =>
   const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   assert.deepEqual(checkVersions(version), []);
   assert.ok(releaseNotes(readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8'), version));
-  assert.deepEqual(checkVersions('0.0.0-not-this').length, 2);
+  assert.deepEqual(checkVersions('0.0.0-not-this').length, 3); // package.json and both plugin.json files
 });
 
 for (const [name, pkg, plugin, changelog, error] of [

@@ -4,7 +4,7 @@
 //
 //   node scripts/release-notes.js v0.1.0
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,7 +22,8 @@ export function releaseNotes(changelog, version) {
 export function checkVersions(version, root = ROOT) {
   const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8')).version;
   const problems = [];
-  for (const p of ['package.json', '.claude-plugin/plugin.json']) {
+  for (const p of ['package.json', '.claude-plugin/plugin.json', 'directory-plugin/.claude-plugin/plugin.json']) {
+    if (p.startsWith('directory-plugin/') && !existsSync(join(root, p))) continue;
     const v = read(p);
     if (v !== version) problems.push(`${p} has version ${v}, tag is ${version}`);
   }

@@ -7,14 +7,14 @@ Draft answers for the Claude plugin directory's submission form, so submitting i
 | Field | Value |
 | --- | --- |
 | Repository | `nolawi/codegrowth` |
-| Plugin path | (empty: the plugin is the repository root) |
-| Branch or tag | `stable`. The Release workflow moves it to each `v*` release, so the directory only sees released versions (#87). |
+| Plugin path | `directory-plugin` (the skills-only version; see below) |
+| Branch or tag | `stable`. The Release workflow moves it to each `v*` release, but the portal pins a tag to the commit it saw, so update it in the portal after each release (#140). |
 
 ## Listing
 
 | Field | Value |
 | --- | --- |
-| Description | Same as `description` in `.claude-plugin/plugin.json`. It leads with the README chart, the main use. |
+| Description | Same as `description` in `directory-plugin/.claude-plugin/plugin.json`. It leads with the README chart, the main use. |
 | Main use to show | `/codegrowth:snapshot readme` adds a light/dark growth chart to the repo's README. |
 
 ## Data handling
@@ -23,7 +23,7 @@ Draft answers for the Claude plugin directory's submission form, so submitting i
 | --- | --- |
 | Does the plugin read or store personal data? | No. It reads the user's git history and file contents locally to count lines. It doesn't collect names, emails or other personal data. Git commit authors are never read or stored. |
 | Does it send data to services other than its declared connectors? | No. It makes no network requests at all and declares no connectors or MCP servers. |
-| How long does it keep data? | The session hooks keep a small JSON baseline (file paths and line counts) per Claude Code session in the plugin data folder, delete it when the session ends, and clear any left over after 7 days. Anything else it writes (the README block and `.codegrowth/*.svg`) goes into the user's own repository, only when they ask. |
+| How long does it keep data? | The directory version keeps nothing itself: it has no hooks. The `codegrowth` command it runs writes only into the user's own repository (the README block, `.codegrowth/*.svg`, `.codegrowth.json`), and only when they ask. |
 | Is it intended for people under 18? | No. It's a developer tool, not aimed at minors. |
 
 ## Compliance
@@ -31,10 +31,20 @@ Draft answers for the Claude plugin directory's submission form, so submitting i
 - Contact email: nolpetros@gmail.com
 - Four acknowledgements: owner to read and accept in the form.
 
+## Why a separate folder
+
+The directory accepts command hooks, scripts and tool grants beyond Read, Grep, Glob and LS only from Verified organizations (validation on 2026-12-09, issues #130 to #140). So the directory lists `directory-plugin/`, which holds only Markdown, JSON and the icon:
+
+- the same `snapshot` and `prune` skills, run as `codegrowth <command>` with a `codegrowth` command the user installs from npm (the skills link to the npm page and stop if it's missing; they never install it)
+- the same read-only `prune-checker` agent, with Read, Grep, Glob and LS
+- no session warning, since that needs hooks
+
+The full plugin at the repository root (bundled CLI plus session hooks) stays on the self-hosted marketplace. `test/directory-plugin.test.js` keeps the folder inside the directory's rules and on the release version.
+
 ## What reviewers will see
 
-- **Hooks:** `node "${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js" hook <event>` on SessionStart, Stop and SessionEnd. Plain readable JavaScript, no dependencies, no lockfile, no package launchers.
-- **Behavior:** read-only git commands, no network, no credentials. See "What runs on your machine" in the README.
+- **Hooks, scripts, MCP servers:** none.
+- **Tool grants:** `allowed-tools: Read, Grep, Glob, LS` in both skills; the agent has the same four tools.
+- **Behavior:** the skills ask Claude to run the user's installed `codegrowth` command, which is read-only on git history, makes no network requests and reads no credentials. See "What runs on your machine" in the README.
 - **Privacy policy:** https://github.com/nolawi/codegrowth#what-runs-on-your-machine (also `privacyPolicyUrl` in plugin.json).
-- **Needs:** Claude Code 2.1.328 or newer (plugin.json declares `network.hosts`), plus Node 20+ and git on PATH.
-- **Files:** checked in CI by `scripts/check-plugin-folder.js` against the directory's file rules.
+- **Needs:** the `codegrowth` command from npm, Node 20+ and git on PATH.
