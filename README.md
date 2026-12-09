@@ -3,7 +3,7 @@
 [![CI](https://github.com/nolawi/codegrowth/actions/workflows/ci.yml/badge.svg)](https://github.com/nolawi/codegrowth/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](package.json)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](#install)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](#quick-start)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 
 **See how fast your codebase is growing, and what you could cut.**
@@ -23,7 +23,18 @@ In Claude Code:
 
 Then ask Claude "is this repo growing too fast?", or run `/codegrowth:snapshot` and `/codegrowth:prune`.
 
-Without Claude Code, clone the repo and run `node cli/codegrowth.js snapshot` inside any git repository. You need Node 20 or newer, and nothing else.
+Without Claude Code, run `npx codegrowth snapshot` inside any git repository, in any language. You need Node 20 or newer, and nothing else.
+
+## Ways to use it
+
+| Way | What it adds to your project |
+|:--|:--|
+| Claude Code plugin | Nothing. No npm and no `package.json` change. |
+| `npx codegrowth` | Nothing installed |
+| `npm i -D codegrowth` | A devDependency and `package.json` scripts, for a pinned version in CI |
+| GitHub Action | One workflow file |
+
+All four write the same README block and read the same `.codegrowth.json`. The [usage guide](docs/usage.md) covers each one, with examples for an [Angular app](docs/examples/angular.md), a [Node/TypeScript library](docs/examples/node-library.md), a [Python or Go repo](docs/examples/non-js.md) and a [monorepo](docs/examples/monorepo.md).
 
 ## Why
 
@@ -115,17 +126,20 @@ See [SECURITY.md](SECURITY.md) for how to report a problem.
 
 ## CLI
 
-Run these from the root of a git repository:
+Run these from the root of a git repository. Use `npx codegrowth`, or just `codegrowth` in `package.json` scripts once it's a devDependency:
 
 ```sh
-node cli/codegrowth.js snapshot            # lines per category over history
-node cli/codegrowth.js snapshot --json     # the same, as JSON
-node cli/codegrowth.js check               # growth alerts (--fail exits 1 if any fire)
-node cli/codegrowth.js prune               # what could be cut (never deletes anything)
-node cli/codegrowth.js readme              # write or refresh the README block
-node cli/codegrowth.js readme --check      # exit 1 if the block is out of date
-node cli/codegrowth.js init                # write a starter .codegrowth.json
+npx codegrowth snapshot            # lines per category over history
+npx codegrowth snapshot --json     # the same, as JSON
+npx codegrowth check               # growth alerts (--fail exits 1 if any fire)
+npx codegrowth prune               # what could be cut (never deletes anything)
+npx codegrowth diff main           # line growth of this branch against main
+npx codegrowth readme              # write or refresh the README block
+npx codegrowth readme --check      # exit 1 if the block is out of date
+npx codegrowth init                # write a starter .codegrowth.json
 ```
+
+From a clone of this repo, `node cli/codegrowth.js <command>` does the same thing.
 
 ### Choosing history points
 
@@ -197,15 +211,7 @@ jobs:
         with: { mode: pr, threshold: 300 }
 ```
 
-| Input | Default | What it does |
-|---|---|---|
-| `mode` | `readme` | `readme` refreshes the block, `pr` comments on the pull request, `check` reports growth alerts |
-| `commit` | `false` | `readme` mode: commit and push the block when it changed |
-| `file` | config | `readme` mode: markdown file to write |
-| `threshold` | `300` | `pr` mode: comment once the PR adds at least this many lines (an existing comment is always updated) |
-| `fail-on-threshold` | `false` | Fail the job when the PR is over the threshold (`pr`) or any alert fires (`check`) |
-
-`fetch-depth: 0` matters. A shallow checkout has no history to measure.
+`fetch-depth: 0` matters. A shallow checkout has no history to measure. All the inputs and outputs are in the [usage guide](docs/usage.md#github-action).
 
 ## How lines are counted
 
