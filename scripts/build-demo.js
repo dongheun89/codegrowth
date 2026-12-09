@@ -120,7 +120,7 @@ function chart(points, { burstFrom, burstTo, pruneAt }) {
 
 const SITE = 'https://nolawi.github.io/codegrowth/';
 const TITLE = 'codegrowth: see how fast AI coding grows your codebase, and prune it';
-const DESCRIPTION = 'A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.';
+const DESCRIPTION = 'Add a code growth chart to your README. A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.';
 const IMAGE_ALT = 'codegrowth logo and a line chart of a codebase growing fast, then dropping after pruning';
 const THEME_KEY = 'codegrowth-theme';
 const THEME_COLOR = { light: '#f7f7f5', dark: '#121212' };
@@ -171,7 +171,7 @@ function jsonLd(v) {
         isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         downloadUrl: 'https://www.npmjs.com/package/codegrowth',
-        installUrl: 'https://github.com/nolawi/codegrowth#install',
+        installUrl: 'https://github.com/nolawi/codegrowth#quick-start',
         releaseNotes: 'https://github.com/nolawi/codegrowth/blob/main/CHANGELOG.md',
         author: { '@type': 'Person', name: 'nolawi', url: 'https://github.com/nolawi' },
         sameAs: ['https://github.com/nolawi/codegrowth', 'https://www.npmjs.com/package/codegrowth'],
@@ -362,7 +362,7 @@ table.data thead th { color: var(--text-secondary); font-weight: 500; }
 <a class="brand" href="./">${markSvg()}<span>code<span class="grow">growth</span></span></a>
 <nav class="site-nav" aria-label="Primary">
 <a class="optional" href="#story">Demo</a>
-<a class="optional" href="#try">Install</a>
+<a class="optional" href="#readme-chart">Install</a>
 <a href="https://github.com/nolawi/codegrowth">GitHub</a>
 </nav>
 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" hidden>
@@ -375,12 +375,12 @@ table.data thead th { color: var(--text-secondary); font-weight: 500; }
 <section class="hero" aria-labelledby="page-title">
 <span class="eyebrow">Claude Code plugin · CLI · GitHub Action</span>
 <h1 id="page-title">See how fast your codebase is growing.<br>Then prune it.</h1>
-<p class="lede">codegrowth tracks code size over git history, flags growth that runs ahead of your normal pace, and suggests what to cut. It never deletes anything on its own.</p>
+<p class="lede">codegrowth adds a growth chart like the one below to your README and keeps it fresh. It tracks code size over git history, flags growth that runs ahead of your normal pace, and suggests what to cut. It never deletes anything on its own.</p>
 <div class="actions">
-<a class="button" href="https://github.com/nolawi/codegrowth#install">Install</a>
+<a class="button" href="#readme-chart">Add it to your README</a>
 <a class="button secondary" href="https://github.com/nolawi/codegrowth">View on GitHub</a>
 </div>
-<p class="install"><code>/plugin install codegrowth --marketplace nolawi/codegrowth</code></p>
+<p class="install"><code>/plugin marketplace add nolawi/codegrowth</code> · <code>/plugin install codegrowth@codegrowth</code></p>
 </section>
 
 <section id="story" aria-labelledby="story-title">
@@ -431,17 +431,15 @@ ${diffTable(data.cleanup)}
 <p style="margin-top:12px">Running prune again finds ${data.pruneAfter.duplicateFiles.length + data.pruneAfter.duplicateBlocks.length + data.pruneAfter.unreferencedFiles.length + data.pruneAfter.unusedDependencies.length === 0 ? 'nothing left to flag' : 'only a few remaining candidates'}.</p>
 </section>
 
-<section id="try" aria-labelledby="try-title">
-<h2 id="try-title">Try it</h2>
+<section id="readme-chart" aria-labelledby="try-title">
+<h2 id="try-title">Add the chart to your README</h2>
 <h3>In Claude Code</h3>
-<pre><code>/plugin install codegrowth --marketplace nolawi/codegrowth
-/codegrowth:snapshot readme
-/codegrowth:prune</code></pre>
-<h3>From a terminal or CI</h3>
-<pre><code>git clone https://github.com/nolawi/codegrowth
-node codegrowth/cli/codegrowth.js snapshot
-node codegrowth/cli/codegrowth.js prune</code></pre>
-<p>See the <a href="https://github.com/nolawi/codegrowth#readme">README</a> for configuration and the GitHub Action.</p>
+<pre><code>/plugin marketplace add nolawi/codegrowth
+/plugin install codegrowth@codegrowth
+/codegrowth:snapshot readme</code></pre>
+<h3>From a terminal, in any git repo</h3>
+<pre><code>npx codegrowth readme</code></pre>
+<p>Both write a short block with this chart for your repo, plus two small SVGs in <code>.codegrowth/</code>. Commit them, and add the GitHub Action to keep the chart fresh. See the <a href="https://github.com/nolawi/codegrowth/blob/main/docs/usage.md">usage guide</a> for every option, and <code>/codegrowth:prune</code> or <code>npx codegrowth prune</code> for what to cut.</p>
 </section>
 
 </main>

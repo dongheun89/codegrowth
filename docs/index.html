@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>codegrowth: see how fast AI coding grows your codebase, and prune it</title>
-<meta name="description" content="A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.">
+<meta name="description" content="Add a code growth chart to your README. A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.">
 <link rel="canonical" href="https://nolawi.github.io/codegrowth/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="nolawi">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="codegrowth">
 <meta property="og:url" content="https://nolawi.github.io/codegrowth/">
 <meta property="og:title" content="codegrowth: see how fast AI coding grows your codebase, and prune it">
-<meta property="og:description" content="A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.">
+<meta property="og:description" content="Add a code growth chart to your README. A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.">
 <meta property="og:image" content="https://nolawi.github.io/codegrowth/social-preview.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1280">
@@ -28,7 +28,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="codegrowth: see how fast AI coding grows your codebase, and prune it">
-<meta name="twitter:description" content="A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.">
+<meta name="twitter:description" content="Add a code growth chart to your README. A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.">
 <meta name="twitter:image" content="https://nolawi.github.io/codegrowth/social-preview.png">
 <meta name="twitter:image:alt" content="codegrowth logo and a line chart of a codebase growing fast, then dropping after pruning">
 <script type="application/ld+json">
@@ -40,14 +40,14 @@
       "@id": "https://nolawi.github.io/codegrowth/#website",
       "url": "https://nolawi.github.io/codegrowth/",
       "name": "codegrowth",
-      "description": "A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.",
+      "description": "Add a code growth chart to your README. A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.",
       "inLanguage": "en"
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://nolawi.github.io/codegrowth/#software",
       "name": "codegrowth",
-      "description": "A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.",
+      "description": "Add a code growth chart to your README. A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.",
       "url": "https://nolawi.github.io/codegrowth/",
       "image": "https://nolawi.github.io/codegrowth/social-preview.png",
       "applicationCategory": "DeveloperApplication",
@@ -63,7 +63,7 @@
         "priceCurrency": "USD"
       },
       "downloadUrl": "https://www.npmjs.com/package/codegrowth",
-      "installUrl": "https://github.com/nolawi/codegrowth#install",
+      "installUrl": "https://github.com/nolawi/codegrowth#quick-start",
       "releaseNotes": "https://github.com/nolawi/codegrowth/blob/main/CHANGELOG.md",
       "author": {
         "@type": "Person",
@@ -203,7 +203,7 @@ table.data thead th { color: var(--text-secondary); font-weight: 500; }
 <a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="mark-tile" x="0.5" y="0.5" width="63" height="63" rx="14"/><path d="M12 47 L23 36 L31 40 L41 17" fill="none" stroke="#338ced" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 17 L51 33" fill="none" stroke="#00b894" stroke-width="7" stroke-linecap="round"/></svg><span>code<span class="grow">growth</span></span></a>
 <nav class="site-nav" aria-label="Primary">
 <a class="optional" href="#story">Demo</a>
-<a class="optional" href="#try">Install</a>
+<a class="optional" href="#readme-chart">Install</a>
 <a href="https://github.com/nolawi/codegrowth">GitHub</a>
 </nav>
 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" hidden>
@@ -216,12 +216,12 @@ table.data thead th { color: var(--text-secondary); font-weight: 500; }
 <section class="hero" aria-labelledby="page-title">
 <span class="eyebrow">Claude Code plugin · CLI · GitHub Action</span>
 <h1 id="page-title">See how fast your codebase is growing.<br>Then prune it.</h1>
-<p class="lede">codegrowth tracks code size over git history, flags growth that runs ahead of your normal pace, and suggests what to cut. It never deletes anything on its own.</p>
+<p class="lede">codegrowth adds a growth chart like the one below to your README and keeps it fresh. It tracks code size over git history, flags growth that runs ahead of your normal pace, and suggests what to cut. It never deletes anything on its own.</p>
 <div class="actions">
-<a class="button" href="https://github.com/nolawi/codegrowth#install">Install</a>
+<a class="button" href="#readme-chart">Add it to your README</a>
 <a class="button secondary" href="https://github.com/nolawi/codegrowth">View on GitHub</a>
 </div>
-<p class="install"><code>/plugin install codegrowth --marketplace nolawi/codegrowth</code></p>
+<p class="install"><code>/plugin marketplace add nolawi/codegrowth</code> · <code>/plugin install codegrowth@codegrowth</code></p>
 </section>
 
 <section id="story" aria-labelledby="story-title">
@@ -317,17 +317,15 @@ table.data thead th { color: var(--text-secondary); font-weight: 500; }
 <p style="margin-top:12px">Running prune again finds nothing left to flag.</p>
 </section>
 
-<section id="try" aria-labelledby="try-title">
-<h2 id="try-title">Try it</h2>
+<section id="readme-chart" aria-labelledby="try-title">
+<h2 id="try-title">Add the chart to your README</h2>
 <h3>In Claude Code</h3>
-<pre><code>/plugin install codegrowth --marketplace nolawi/codegrowth
-/codegrowth:snapshot readme
-/codegrowth:prune</code></pre>
-<h3>From a terminal or CI</h3>
-<pre><code>git clone https://github.com/nolawi/codegrowth
-node codegrowth/cli/codegrowth.js snapshot
-node codegrowth/cli/codegrowth.js prune</code></pre>
-<p>See the <a href="https://github.com/nolawi/codegrowth#readme">README</a> for configuration and the GitHub Action.</p>
+<pre><code>/plugin marketplace add nolawi/codegrowth
+/plugin install codegrowth@codegrowth
+/codegrowth:snapshot readme</code></pre>
+<h3>From a terminal, in any git repo</h3>
+<pre><code>npx codegrowth readme</code></pre>
+<p>Both write a short block with this chart for your repo, plus two small SVGs in <code>.codegrowth/</code>. Commit them, and add the GitHub Action to keep the chart fresh. See the <a href="https://github.com/nolawi/codegrowth/blob/main/docs/usage.md">usage guide</a> for every option, and <code>/codegrowth:prune</code> or <code>npx codegrowth prune</code> for what to cut.</p>
 </section>
 
 </main>

@@ -98,6 +98,16 @@ function toPosix(p) {
 }
 
 // Writes the README block (and sparkline SVGs). Returns what changed.
+// Whether the repo's README (or the configured file) already holds a codegrowth block.
+export function readmeStatus(root, config, file) {
+  const rel = file || findReadme(root, config.readme.file);
+  const abs = join(root, rel);
+  const exists = existsSync(abs);
+  const text = exists ? readFileSync(abs, 'utf8') : '';
+  const block = text.includes(START) && text.includes(END) ? 'present' : 'missing';
+  return { file: rel.split('\\').join('/'), exists, block, offer: config.readme.offer };
+}
+
 export function writeReadme(root, snap, config, { file, svg, check = false, notes = [] } = {}) {
   const rc = config.readme;
   const mdPath = join(root, file || findReadme(root, rc.file));

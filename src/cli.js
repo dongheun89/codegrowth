@@ -5,7 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadConfig, starterConfig, CONFIG_FILE } from './config.js';
 import { snapshot } from './snapshot.js';
-import { writeReadme } from './readme.js';
+import { writeReadme, readmeStatus } from './readme.js';
 import { computeAlerts, formatAlerts } from './alerts.js';
 import { pruneReport } from './prune.js';
 import { diffCommits, diffMarkdown } from './diff.js';
@@ -27,6 +27,8 @@ Commands:
                          --file <path>              markdown file (default README.md)
                          --no-svg                   skip the chart images
                          --check                    exit 1 if the block is out of date
+                         --decline                  don't write; stop offering the block
+                                                    (sets readme.offer: false)
   check                Report growth alerts
                          --fail                     exit 1 when there are alerts
                          --json                     print JSON
@@ -124,6 +126,12 @@ export function takeSnapshot(argv, io, extra = {}) {
   }
 }
 
+const SHALLOW_NOTE = 'codegrowth: this clone is shallow, so older history is cut off and the numbers start late. Run "git fetch --unshallow" for the full history.';
+
+function warnShallow(snap, io) {
+  if (snap.shallow && io.stderr) io.stderr.write(SHALLOW_NOTE + '\n');
+}
+
 export function snapshotTable(snap) {
   const rows = snap.points.map((p) => [
     p.label, fmtNum(p.totals.source), fmtNum(p.totals.tests), fmtNum(p.totals.docs),
@@ -135,6 +143,20 @@ export function snapshotTable(snap) {
   const spark = snap.points.length > 1 ? `${sparkText(snap.points.map((p) => p.totals.total))}  ` : '';
   const summary = `${spark}${fmtNum(last.totals.total)} lines in ${last.files} files${since} (by ${snap.by})`;
   return `${textTable(['point', 'source', 'tests', 'docs', 'config', 'total', 'deps'], rows)}\n\n${summary}`;
+}
+
+// `readme --decline`: remember "don't offer the README block" for this repo
+// by setting readme.offer to false in .codegrowth.json (created if missing).
+function declineReadme(argv, io) {
+  const { opts } = parseArgs(argv, { ...COMMON, decline: 'boolean' });
+  const cwd = opts.cwd || io.cwd;
+  const path = opts.config || join(cwd, CONFIG_FILE);
+  let user = {};
+  if (existsSync(path)) user = JSON.parse(readFileSync(path, 'utf8'));
+  user.readme = { ...(user.readme || {}), offer: false };
+  writeFileSync(path, JSON.stringify(user, null, 2) + '\n');
+  out(io, `saved "readme": { "offer": false } in ${relative(cwd, path) || path}`);
+  return 0;
 }
 
 function readStdin(io) {
@@ -216,14 +238,26 @@ const commands = {
   },
 
   async snapshot(argv, io) {
-    const { snap, opts } = takeSnapshot(argv, io);
-    out(io, opts.json ? JSON.stringify(snap, null, 2) : snapshotTable(snap));
+    const { snap, opts, config, cwd } = takeSnapshot(argv, io);
+    const readme = readmeStatus(repoRoot(cwd), config);
+    if (opts.json) {
+      out(io, JSON.stringify({ ...snap, readme }, null, 2));
+      return 0;
+    }
+    out(io, snapshotTable(snap));
+    warnShallow(snap, io);
+    const env = io.env || process.env;
+    if (readme.block === 'missing' && readme.offer && io.stdout.isTTY && !env.GITHUB_ACTIONS && !env.CI) {
+      out(io, `\nTip: run "codegrowth readme" to keep this chart in ${readme.file}.`);
+    }
     return 0;
   },
 
   async readme(argv, io) {
+    if (argv.includes('--decline')) return declineReadme(argv, io);
     const { snap, config, opts, cwd } = takeSnapshot(argv, io, { file: 'string', svg: 'boolean', check: 'boolean' });
     const root = repoRoot(cwd);
+    warnShallow(snap, io);
     const notes = config.readme.alerts ? computeAlerts(snap, config.alerts).slice(0, 1).map((a) => `⚠️ ${a.message}`) : [];
     const res = writeReadme(root, snap, config, { file: opts.file, svg: opts.svg, check: opts.check, notes });
     const names = res.changed.map((f) => relative(root, f).split('\\').join('/'));
