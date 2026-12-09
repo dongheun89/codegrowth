@@ -241,8 +241,8 @@ codegrowth measuring itself, refreshed by its own GitHub Action:
 MIT
 
 <!-- codegrowth:start -->
-**Code size:** 6.1k lines (+812% since first commit) · source 3.1k · tests 1.4k
-> ⚠️ Code grew +39% (+1.7k lines) since 1 day ago, above the 25% limit.
+**Code size:** 6.4k lines (+844% since first commit) · source 3.1k · tests 1.5k
+> ⚠️ Code grew +44% (+1.9k lines) since 1 day ago, above the 25% limit.
 
 ![Code size over time by category](.codegrowth/growth-light.svg#gh-light-mode-only)![Code size over time by category](.codegrowth/growth-dark.svg#gh-dark-mode-only)
 
@@ -250,5 +250,5 @@ MIT
 |:--|--:|--:|--:|--:|
 | first commit | 0 | 0 | 674 | 674 |
 | 1 day ago | 2.5k | 1k | 453 | 4.4k (+558%) |
-| now | 3.1k | 1.4k | 1k | 6.1k (+39%) |
+| now | 3.1k | 1.5k | 1.1k | 6.4k (+44%) |
 <!-- codegrowth:end -->
