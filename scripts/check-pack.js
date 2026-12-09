@@ -19,7 +19,7 @@ export function checkFiles(files) {
   for (const f of files) if (!ALLOWED.some((re) => re.test(f))) problems.push(`unexpected file in package: ${f}`);
   for (const f of files.filter((p) => p.endsWith('.js'))) {
     const text = readFileSync(join(ROOT, f), 'utf8');
-    for (const m of text.matchAll(/(?:^|\n)\s*import\s[^'"]*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+    for (const m of text.matchAll(/(?:(?:^|\n)\s*import\s[^'"(]*|\bimport\(\s*)['"](\.{1,2}\/[^'"]+)['"]/g)) {
       const target = posix.normalize(posix.join(posix.dirname(f), m[1]));
       if (!set.has(target)) problems.push(`${f} imports ${m[1]}, which is not in the package`);
     }

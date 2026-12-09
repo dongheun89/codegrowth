@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- Without Node 20 or newer, the session hooks now stay silent instead of showing a hook error, and the skills and CLI say "codegrowth needs Node 20 or newer" with a link to nodejs.org (#32).
+
 ## [0.2.1] - 2026-12-09
 
 ### Added

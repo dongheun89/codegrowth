@@ -18,6 +18,8 @@ Arguments from the user: `$ARGUMENTS`
 
 This needs a shell, Node 20 or newer, and a local git repository. That means Claude Code, or Cowork with a folder connected. If there is no shell or no repository here (for example, a chat with no folder), don't try to work around it: tell the user in one line that codegrowth measures a local git repo, and that they can run it in Claude Code inside their project. If the CLI says `not a git repository`, ask which folder holds their repo.
 
+If `node` isn't found, or the CLI prints `codegrowth needs Node 20 or newer`, tell the user exactly that in one line: codegrowth needs Node 20 or newer, from https://nodejs.org/. Then stop. Don't try other ways to run it.
+
 ## Steps
 
 1. Run `snapshot --json` with any `--by` / `--points` options the user gave. It reads git history only (no checkout) and returns lines per category at up to 8 points. Its `readme` field says whether the README already has a codegrowth block (`block: "present" | "missing"`), and whether to offer one (`offer`).

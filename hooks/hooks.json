@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js\" hook session-start",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js\" hook session-start; exit 0",
             "timeout": 30
           }
         ]
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js\" hook stop",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js\" hook stop; exit 0",
             "timeout": 30
           }
         ]
@@ -28,7 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js\" hook session-end",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js\" hook session-end; exit 0",
             "timeout": 30
           }
         ]

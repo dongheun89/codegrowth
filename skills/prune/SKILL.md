@@ -18,6 +18,8 @@ node "${CLAUDE_PLUGIN_ROOT}/cli/codegrowth.js" prune --json $ARGUMENTS
 
 This needs a shell, Node 20 or newer, and a local git repository. That means Claude Code, or Cowork with a folder connected. If there is no shell or no repository here (for example, a chat with no folder), don't try to work around it: tell the user in one line that codegrowth measures a local git repo, and that they can run it in Claude Code inside their project. If the CLI says `not a git repository`, ask which folder holds their repo.
 
+If `node` isn't found, or the CLI prints `codegrowth needs Node 20 or newer`, tell the user exactly that in one line: codegrowth needs Node 20 or newer, from https://nodejs.org/. Then stop. Don't try other ways to run it.
+
 ## Steps
 
 1. Run `prune --json`. It reads the working tree (uncommitted files included) and returns:

@@ -117,7 +117,7 @@ This repo's own block is at the [bottom of this page](#this-repo).
 
 | Where | Works? |
 |:--|:--|
-| Claude Code (macOS, Linux, Windows) | Yes: skills, agent and session hooks. Needs Claude Code 2.1.328 or newer, and Node 20+ and git on your PATH. |
+| Claude Code (macOS, Linux, Windows) | Yes: skills, agent and session hooks. Needs Claude Code 2.1.328 or newer, and Node 20+ and git on your PATH. Without Node 20+, the hooks stay silent and the skills tell you to install it from [nodejs.org](https://nodejs.org/). |
 | Claude Code on the web (cloud sessions) | Yes, once you add the plugin to your claude.ai account. A repo's `.claude/settings.json` doesn't install it there. See [the usage guide](docs/usage.md#claude-code-on-the-web). |
 | Cowork with a folder connected | The skills, when the folder is a git repo and Node is available. Session hooks are Claude Code only. |
 | claude.ai chat with no folder | No. There's no repo to measure, so the skills say so and suggest Claude Code. |
