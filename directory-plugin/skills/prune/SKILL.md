@@ -19,7 +19,7 @@ Check that the tool is there with `codegrowth --version`. If the command isn't f
 - codegrowth needs its command-line tool, which comes from npm: https://www.npmjs.com/package/codegrowth (it needs Node 20 or newer, from https://nodejs.org/).
 - Once it's installed, they can ask again.
 
-Don't install it yourself and don't try other ways to run it. If it prints `codegrowth needs Node 20 or newer`, pass that on with the nodejs.org link and stop.
+Don't install it yourself and don't try other ways to run it. If it prints `codegrowth needs Node 20 or newer`, tell the user that, with the nodejs.org link, and stop.
 
 ## Steps
 

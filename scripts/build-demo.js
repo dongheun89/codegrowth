@@ -122,7 +122,7 @@ const SITE = 'https://nolawi.github.io/codegrowth/';
 const TITLE = 'codegrowth: see how fast AI coding grows your codebase, and prune it';
 const DESCRIPTION = 'Add a code growth chart to your README. A Claude Code plugin, CLI and GitHub Action that tracks code growth over git history, flags spikes, and suggests what to prune. Free and open source.';
 const IMAGE_ALT = 'codegrowth logo and a line chart of a codebase growing fast, then dropping after pruning';
-const THEME_KEY = 'codegrowth-theme';
+const THEME_STORAGE_NAME = 'codegrowth-theme';
 const THEME_COLOR = { light: '#f7f7f5', dark: '#121212' };
 
 // Shared tokens; the dark set applies by system preference unless the
@@ -255,7 +255,7 @@ export function renderPage(data, { version: v = version() } = {}) {
 <script type="application/ld+json">
 ${jsonLd(v)}
 </script>
-<script>try{var t=localStorage.getItem('${THEME_KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('${THEME_STORAGE_NAME}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root { color-scheme: light; ${LIGHT_VARS} }
 :root[data-theme="dark"] { color-scheme: dark; ${DARK_VARS} }
@@ -471,7 +471,7 @@ ${diffTable(data.cleanup)}
   };
   btn.addEventListener('click', () => {
     root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('${THEME_KEY}', root.dataset.theme); } catch (e) {}
+    try { localStorage.setItem('${THEME_STORAGE_NAME}', root.dataset.theme); } catch (e) {}
     sync();
   });
   mq.addEventListener('change', sync);

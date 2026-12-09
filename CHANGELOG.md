@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- Cleared the plugin directory's "may use a credential" findings, which were false positives: the snapshot skills no longer use the word "pass" near a link, and the demo page's theme setting constant is renamed so it doesn't read as a key (#136).
 - Quote the prune skill description so the plugin directory reads it as a single value (#139).
 
 - Without Node 20 or newer, the session hooks now stay silent instead of showing a hook error, and the skills and CLI say "codegrowth needs Node 20 or newer" with a link to nodejs.org (#32).
