@@ -16,7 +16,7 @@ test('demo page is built from real output and tells the intended story', () => {
   assert.match(data.session, /over the 500-line limit/);
 
   const html = renderPage(data);
-  for (const s of ['<svg', 'What it flagged', 'What it suggested cutting', 'After pruning', 'Try it', 'Show the numbers']) {
+  for (const s of ['<svg', 'What it flagged', 'What it suggested cutting', 'After pruning', 'Add the chart to your README', 'npx codegrowth readme', 'Show the numbers']) {
     assert.ok(html.includes(s), `missing ${s}`);
   }
   assert.ok(!/NaN|undefined|\[object Object\]/.test(html), 'no broken values on the page');

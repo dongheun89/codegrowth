@@ -1,6 +1,6 @@
 {
   "name": "codegrowth",
-  "description": "codegrowth: notice when AI coding grows your codebase too fast, and prune it.",
+  "description": "codegrowth: a code growth chart for your README, and a heads-up when AI coding grows your codebase too fast.",
   "owner": {
     "name": "nolawi",
     "url": "https://github.com/nolawi"

@@ -26,6 +26,12 @@ export function repoRoot(cwd) {
   return git(['rev-parse', '--show-toplevel'], cwd).trim();
 }
 
+// True when the clone has cut-off history (git clone --depth, CI checkouts).
+export function isShallow(cwd) {
+  const r = spawnSync('git', ['rev-parse', '--is-shallow-repository'], { cwd, encoding: 'utf8', windowsHide: true });
+  return r.status === 0 && r.stdout.trim() === 'true';
+}
+
 export function hasCommits(cwd) {
   const r = spawnSync('git', ['rev-parse', '--verify', '-q', 'HEAD'], { cwd, windowsHide: true });
   return r.status === 0;

@@ -6,7 +6,7 @@
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](#quick-start)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 
-**See how fast your codebase is growing, and what you could cut.**
+**Add a code growth chart to your README. See how fast your codebase is growing, and what you could cut.**
 
 [![Line chart of source, tests and docs + config over 10 weeks: steady growth, a spike during two agent-heavy weeks, then a drop after pruning](docs/hero-light.svg#gh-light-mode-only)](https://nolawi.github.io/codegrowth/)[![Line chart of source, tests and docs + config over 10 weeks: steady growth, a spike during two agent-heavy weeks, then a drop after pruning](docs/hero-dark.svg#gh-dark-mode-only)](https://nolawi.github.io/codegrowth/)
 
@@ -21,9 +21,17 @@ In Claude Code:
 /plugin install codegrowth@codegrowth
 ```
 
-Then ask Claude "is this repo growing too fast?", or run `/codegrowth:snapshot` and `/codegrowth:prune`.
+Then add the chart to your README:
 
-Without Claude Code, run `npx codegrowth snapshot` inside any git repository, in any language. You need Node 20 or newer, and nothing else.
+```
+/codegrowth:snapshot readme
+```
+
+That writes a short block (the chart above, for your repo) and two small SVGs in `.codegrowth/`. Commit them, and add the [GitHub Action](#github-action) to keep the chart fresh. Run `/codegrowth:snapshot` without `readme` and Claude offers to add it once.
+
+You can also ask Claude "is this repo growing too fast?", or run `/codegrowth:prune` to see what could be cut.
+
+Without Claude Code, run `npx codegrowth readme` inside any git repository, in any language, to write the same chart (or `npx codegrowth snapshot` to just look). You need Node 20 or newer, and nothing else.
 
 ## Ways to use it
 
@@ -50,8 +58,8 @@ codegrowth shows you that growth while it's still easy to undo:
 
 | | |
 |:--|:--|
+| **README chart** | A summary line, a light/dark chart and a short table between `<!-- codegrowth:start -->` and `<!-- codegrowth:end -->`. Re-running replaces it. |
 | **Snapshot** | Lines of source, tests, docs and config, plus dependency count, at points in your git history: now, 1 week ago, 1 month ago and so on, or per release. Any language. Reads git objects directly, so nothing is checked out. |
-| **README block** | A summary line, a light/dark chart and a short table between `<!-- codegrowth:start -->` and `<!-- codegrowth:end -->`. Re-running replaces it. |
 | **Growth alerts** | A sudden jump, growth well above your usual pace, tests outgrowing source, one directory taking most of the new lines, or a burst of new dependencies. |
 | **Prune suggestions** | Duplicate files, copy-pasted blocks, files nothing imports, dependencies nothing imports, and the biggest recent additions. It also tells you which dedicated tools (knip, depcheck, ts-prune, vulture, deadcode, jscpd) fit your stack. |
 | **Session warning** | In Claude Code, a one-line heads-up when a session has added more than 500 lines (you can change the limit). |
@@ -110,6 +118,7 @@ This repo's own block is at the [bottom of this page](#this-repo).
 | Where | Works? |
 |:--|:--|
 | Claude Code (macOS, Linux, Windows) | Yes: skills, agent and session hooks. Needs Claude Code 2.1.328 or newer, and Node 20+ and git on your PATH. |
+| Claude Code on the web (cloud sessions) | Yes, once you add the plugin to your claude.ai account. A repo's `.claude/settings.json` doesn't install it there. See [the usage guide](docs/usage.md#claude-code-on-the-web). |
 | Cowork with a folder connected | The skills, when the folder is a git repo and Node is available. Session hooks are Claude Code only. |
 | claude.ai chat with no folder | No. There's no repo to measure, so the skills say so and suggest Claude Code. |
 | Anywhere else | The CLI and GitHub Action work without Claude. |
@@ -164,7 +173,7 @@ Put a `.codegrowth.json` in the repo root. Every key is optional:
   "by": "auto",
   "ignore": ["fixtures/", "*.snap"],
   "categories": { "tests": ["qa/**"], "source": [], "docs": [], "config": [] },
-  "readme": { "file": "README.md", "sparkline": true, "rows": 5, "alerts": true },
+  "readme": { "file": "README.md", "sparkline": true, "rows": 5, "alerts": true, "offer": true },
   "alerts": {
     "maxGrowthPct": 25,
     "baselineFactor": 2,
@@ -178,7 +187,7 @@ Put a `.codegrowth.json` in the repo root. Every key is optional:
 }
 ```
 
-`readme.sparkline` turns the chart on or off. `session.maxPct` also warns when a session grows the code by more than that percentage of the codebase, if that is lower than `maxLines`. For example, 2 means 2%. It is off at 0. To turn off one alert, list its id in `alerts.disable`, for example `"disable": ["tests-outpace-source"]`. The ids are `growth-spike`, `above-baseline`, `tests-outpace-source`, `concentrated-growth` and `deps-jump`, and `check --json` prints them.
+`readme.sparkline` turns the chart on or off. `readme.offer` set to false stops the snapshot skill from offering the chart and the CLI from printing its tip (`codegrowth readme --decline` sets it for you). `session.maxPct` also warns when a session grows the code by more than that percentage of the codebase, if that is lower than `maxLines`. For example, 2 means 2%. It is off at 0. To turn off one alert, list its id in `alerts.disable`, for example `"disable": ["tests-outpace-source"]`. The ids are `growth-spike`, `above-baseline`, `tests-outpace-source`, `concentrated-growth` and `deps-jump`, and `check --json` prints them.
 
 ## GitHub Action
 

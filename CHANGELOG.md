@@ -4,16 +4,21 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-### Changed
-
-- The codegrowth block now shows its chart with Markdown images and GitHub's `#gh-light-mode-only` / `#gh-dark-mode-only` fragments instead of an HTML picture tag.
-- The plugin now needs Claude Code 2.1.328 or newer, because `plugin.json` uses the `network` field.
-
 ### Added
 
+- After `/codegrowth:snapshot`, Claude offers once to add the chart to your README when it has none. On "no", `codegrowth readme --decline` saves `"readme": { "offer": false }` so it doesn't ask again (#123).
+- `codegrowth snapshot` prints a one-line tip about `codegrowth readme` on a terminal when the README has no block (not with `--json`, in CI or when `readme.offer` is false) (#126).
+- `snapshot --json` reports `readme` (whether the block is present) and `shallow`. `snapshot` and `readme` warn on a shallow clone (#123, #125).
+- Docs: turning the plugin on for a repo with `.claude/settings.json`, and using it in Claude Code on the web (#125).
 - A usage guide, `docs/usage.md`, for the plugin, npx, devDependency and the GitHub Action, with examples for Angular, a Node/TypeScript library, Python or Go, and a monorepo. The README's CLI section now uses `npx codegrowth` (#121).
 - The demo site has a light/dark toggle (follows the system setting until you pick one, then remembers it), the logo in a header, a favicon, search and social meta tags (canonical, Open Graph, Twitter card, JSON-LD), `robots.txt`, `sitemap.xml`, and accessibility fixes (skip link, landmarks, focus outlines, link contrast).
 - `plugin.json` declares `network.hosts` as an empty list (the plugin makes no network requests) and a `privacyPolicyUrl` pointing at "What runs on your machine" in the README.
+
+### Changed
+
+- The README, usage guide, demo page and listing text now lead with the README chart (#124).
+- The codegrowth block now shows its chart with Markdown images and GitHub's `#gh-light-mode-only` / `#gh-dark-mode-only` fragments instead of an HTML picture tag.
+- The plugin now needs Claude Code 2.1.328 or newer, because `plugin.json` uses the `network` field.
 
 ## [0.2.0] - 2026-12-08
 

@@ -2,6 +2,7 @@
 
 codegrowth measures how your code has grown over git history, warns when growth spikes, and suggests what you could cut. You can run it in four ways. All four use the same engine and the same `.codegrowth.json`, and all four write **the same README block**, so you can mix them. For example, you might use the plugin on your laptop and the Action in CI.
 
+- [Add the chart to your README](#add-the-chart-to-your-readme)
 - [Which one should I pick?](#which-one-should-i-pick)
 - [Claude Code plugin](#claude-code-plugin)
 - [npx](#npx)
@@ -10,6 +11,19 @@ codegrowth measures how your code has grown over git history, warns when growth 
 - [The README block](#the-readme-block)
 - [Configuration recipes](#configuration-recipes)
 - Examples: [Angular app](examples/angular.md), [Node/TypeScript library](examples/node-library.md), [Python or Go repo](examples/non-js.md), [Monorepo](examples/monorepo.md)
+
+## Add the chart to your README
+
+This is the main reason to use codegrowth: a chart of source, tests and docs over time, right in your README, that stays up to date. Pick the line that matches how you work:
+
+| Way | Command |
+|:--|:--|
+| Claude Code plugin | `/codegrowth:snapshot readme` (or run `/codegrowth:snapshot` and say yes when Claude offers) |
+| npx | `npx codegrowth readme` |
+| devDependency | `npm run size:readme`, with `"size:readme": "codegrowth readme"` in `package.json` |
+| GitHub Action | `mode: readme` with `commit: true`, which refreshes it on a schedule |
+
+Commit the README change and the two SVGs in `.codegrowth/`. To stop being offered the chart in a repo, run `codegrowth readme --decline` or set `"readme": { "offer": false }`. [More on the block](#the-readme-block).
 
 ## Which one should I pick?
 
@@ -38,7 +52,7 @@ This needs Claude Code 2.1.328 or newer. After installing:
 | Use | How |
 |:--|:--|
 | Size over time and alerts | Ask "is this repo growing too fast?", or run `/codegrowth:snapshot` |
-| Write the README block | `/codegrowth:snapshot readme` |
+| Write the README chart | `/codegrowth:snapshot readme`. A plain `/codegrowth:snapshot` offers it once when your README has none. |
 | What could be cut | `/codegrowth:prune` (it only suggests and never deletes anything) |
 | Session warning | Automatic. Once a session has added more than 500 lines (by default), you get a one-line heads-up. |
 
@@ -49,6 +63,28 @@ You can change three options with `/plugin configure codegrowth@codegrowth` or i
 - **Repos to skip:** folders where the session hooks stay quiet, for example `~/scratch, ~/work/monorepo`.
 
 The plugin adds nothing to your project. It runs the CLI that ships inside the plugin with `node`, and reads your repo through git. Setting `CODEGROWTH_DISABLE=1` in your environment turns the hooks off everywhere.
+
+### Turn it on for everyone in a repo
+
+Commit a `.claude/settings.json` that registers the marketplace and enables the plugin. Teammates get the marketplace once they trust the folder, and each of them still installs the plugin once per clone (`claude plugin install codegrowth@codegrowth --scope project`):
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "codegrowth": { "source": { "source": "github", "repo": "nolawi/codegrowth" } }
+  },
+  "enabledPlugins": { "codegrowth@codegrowth": true }
+}
+```
+
+### Claude Code on the web
+
+Cloud sessions (claude.ai/code, the mobile app, `claude --cloud`) don't add the marketplaces a repo lists in `.claude/settings.json`, so the file above has no effect there. Instead:
+
+1. Add the plugin to your claude.ai account at [claude.ai/customize/plugins](https://claude.ai/customize/plugins), using the marketplace `nolawi/codegrowth`.
+2. Start a new cloud session on your repo, and run `/codegrowth:snapshot readme`.
+
+Cloud environments already have Node and git. If the session's clone is shallow, the snapshot says so: run `git fetch --unshallow` (or ask Claude to) for the full history before writing the chart. The README change is a normal file edit, so ask Claude to commit it and open a pull request.
 
 ## npx
 

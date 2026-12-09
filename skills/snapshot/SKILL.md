@@ -1,5 +1,5 @@
 ---
-description: Show how this repository's code size grew over git history (source, tests, docs, config, dependencies) and flag growth that outpaces its baseline. Use when the user asks about codebase growth, bloat, code size trends, whether AI coding is growing the repo too fast, or wants the codegrowth README block added or refreshed.
+description: Show how this repository's code size grew over git history (source, tests, docs, config, dependencies), flag growth that outpaces its baseline, and add a code growth chart to the README. Use when the user asks about codebase growth, bloat, code size trends, whether AI coding is growing the repo too fast, or wants a growth chart or the codegrowth README block added or refreshed.
 argument-hint: "[readme] [--by ago|day|tag|week|month|commit] [--points N] [--file README.md]"
 allowed-tools: Bash(node:*)
 ---
@@ -20,14 +20,18 @@ This needs a shell, Node 20 or newer, and a local git repository. That means Cla
 
 ## Steps
 
-1. Run `snapshot` with any `--by` / `--points` options the user gave. It reads git history only (no checkout) and prints a table of lines per category at up to 8 points.
+1. Run `snapshot --json` with any `--by` / `--points` options the user gave. It reads git history only (no checkout) and returns lines per category at up to 8 points. Its `readme` field says whether the README already has a codegrowth block (`block: "present" | "missing"`), and whether to offer one (`offer`).
 2. Run `check --json` with the same options to get growth alerts.
+   If the JSON has `"shallow": true`, the clone's history is cut off (common in cloud sessions and CI). Say so in one line, suggest `git fetch --unshallow`, and offer to run it before reporting numbers.
 3. Report back briefly:
    - one line with the current size and the change over the window
    - which category grew fastest (for example, tests growing much faster than source)
    - each alert in plain words, naming the directory or files involved
    - if there are alerts, suggest `/codegrowth:prune` to look for what to cut
-4. If the arguments include `readme`, or the user asked for the README block, run `readme` (pass `--file <path>` if they named a markdown file, `--no-svg` if they don't want images). It writes a short block between `<!-- codegrowth:start -->` and `<!-- codegrowth:end -->`, and a light/dark growth chart (SVG) in `.codegrowth/`. Show the user the block and list the files it changed. Do not commit unless the user asks.
+4. **Offer the README chart.** If `readme.block` is `missing`, `readme.offer` is true, and the user didn't already pass `readme`, end your report with one question: "Add this chart to your README? It writes a short block to <file> and two small SVGs in `.codegrowth/`." Ask it once, and do nothing until they answer.
+   - On yes, do step 5.
+   - On no, run `readme --decline`. It writes no block and saves `"readme": { "offer": false }` to `.codegrowth.json`, so you won't ask again in this repo. Tell the user in one line that it saved that setting.
+5. If the arguments include `readme`, the user asked for the README block, or they said yes in step 4, run `readme` (pass `--file <path>` if they named a markdown file, `--no-svg` if they don't want images). It writes a short block between `<!-- codegrowth:start -->` and `<!-- codegrowth:end -->`, and a light/dark growth chart (SVG) in `.codegrowth/`. Show the user the block and list the files it changed. Do not commit unless the user asks. Then mention once that the GitHub Action can keep the chart fresh (see "GitHub Action" in the codegrowth docs), but don't add a workflow unless they ask.
 
 ## Notes
 

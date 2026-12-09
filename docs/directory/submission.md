@@ -10,6 +10,13 @@ Draft answers for the Claude plugin directory's submission form, so submitting i
 | Plugin path | (empty: the plugin is the repository root) |
 | Branch or tag | `stable`. The Release workflow moves it to each `v*` release, so the directory only sees released versions (#87). |
 
+## Listing
+
+| Field | Value |
+| --- | --- |
+| Description | Same as `description` in `.claude-plugin/plugin.json`. It leads with the README chart, the main use. |
+| Main use to show | `/codegrowth:snapshot readme` adds a light/dark growth chart to the repo's README. |
+
 ## Data handling
 
 | Question | Answer |

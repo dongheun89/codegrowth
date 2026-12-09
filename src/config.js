@@ -25,6 +25,8 @@ export const DEFAULT_CONFIG = Object.freeze({
     rows: 5,
     // Show the most important growth alert as a note under the summary.
     alerts: true,
+    // Offer to add the block (skill question, CLI tip) when the README has none.
+    offer: true,
   },
   alerts: {
     // Lines grew more than this % in the latest interval.
@@ -103,6 +105,7 @@ function validate(c) {
       else for (const id of v) if (!ALERT_IDS.includes(id)) problems.push(`unknown alert "${id}" in "alerts.disable" (use ${ALERT_IDS.join(', ')})`);
     } else if (typeof v !== 'number' || v < 0) problems.push(`"alerts.${k}" must be a non-negative number`);
   }
+  if (typeof c.readme?.offer !== 'boolean') problems.push('"readme.offer" must be true or false');
   if (c.session && (typeof c.session.maxPct !== 'number' || c.session.maxPct < 0 || c.session.maxPct > 100)) problems.push('"session.maxPct" must be a number from 0 to 100');
   if (problems.length) throw new Error(`invalid ${CONFIG_FILE}:\n  - ${problems.join('\n  - ')}`);
 }

@@ -1,4 +1,4 @@
-import { firstParentLog, tagsOnHead, lsTree, readBlobs, isGitRepo, hasCommits, repoRoot } from './git.js';
+import { firstParentLog, tagsOnHead, lsTree, readBlobs, isGitRepo, hasCommits, repoRoot, isShallow } from './git.js';
 import { classify, countLines, CATEGORIES } from './classify.js';
 import { isManifest, countDeps } from './deps.js';
 import { isoDate } from './format.js';
@@ -226,5 +226,5 @@ export function snapshot(cwd, config, overrides = {}) {
     return point;
   });
 
-  return { version: 1, generatedAt: new Date().toISOString(), by, points: result };
+  return { version: 1, generatedAt: new Date().toISOString(), by, shallow: isShallow(root), points: result };
 }
