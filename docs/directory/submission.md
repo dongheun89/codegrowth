@@ -8,7 +8,7 @@ Draft answers for the Claude plugin directory's submission form, so submitting i
 | --- | --- |
 | Repository | `nolawi/codegrowth` |
 | Plugin path | `directory-plugin` (the skills-only version; see below) |
-| Branch or tag | `stable`. The Release workflow moves it to each `v*` release, but the portal pins a tag to the commit it saw, so update it in the portal after each release (#140). |
+| Branch or tag | `main` (the default, so the field can stay empty). The portal pins a tag to the commit it saw, but follows a branch: it scans new commits on `main` about every 6 hours, or within minutes once the Claude GitHub App is connected on the plugin's page (#140). |
 
 ## Listing
 

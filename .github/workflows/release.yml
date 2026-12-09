@@ -57,8 +57,8 @@ jobs:
           else
             gh release create "$tag" --title "$tag" --notes-file release-notes.md --verify-tag
           fi
-      # The Claude plugin directory follows the `stable` tag, so users get
-      # released versions only, never work in progress on main.
+      # `stable` marks the latest release. The Claude plugin directory tracks
+      # `main` instead, since its portal pins a tag to one commit (#140).
       - name: Move the stable tag to this release
         run: |
           git tag -f stable "${{ steps.tag.outputs.tag }}^{commit}"

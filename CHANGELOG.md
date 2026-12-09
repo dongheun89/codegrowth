@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The plugin directory submission tracks `main` instead of the `stable` tag, because the portal pins a tag to the commit it first saw (#140).
 - `plugin.json` no longer has the `network` field. Claude Code only lists it during validation and doesn't enforce it, and the plugin directory flags it as unknown. The plugin makes no network requests either way, and it no longer needs Claude Code 2.1.328 or newer (#137).
 - The session hooks are written as `command` + `args` (`node` with the script path and event as separate arguments) instead of one line of shell text, so no shell is involved and paths with spaces or quotes are safe (#131).
 - Two tests no longer name the repo's image files: the demo test checks whatever icons and preview images the page links to, and a file-rules test uses a made-up GIF path (#135).
