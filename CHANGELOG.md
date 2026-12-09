@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- `plugin.json` no longer has the `network` field. Claude Code only lists it during validation and doesn't enforce it, and the plugin directory flags it as unknown. The plugin makes no network requests either way, and it no longer needs Claude Code 2.1.328 or newer (#137).
+- Two tests no longer name the repo's image files: the demo test checks whatever icons and preview images the page links to, and a file-rules test uses a made-up GIF path (#135).
+
 ### Added
 
 - `directory-plugin/`: a skills-only version of the plugin for the Claude plugin directory, which accepts hooks and scripts only from Verified organizations. Same `/codegrowth:snapshot` and `/codegrowth:prune` skills and prune-checker agent, using a `codegrowth` command installed from npm; no session warning. A test keeps it within the directory's file and tool rules and on the release version (#130).

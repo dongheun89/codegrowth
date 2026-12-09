@@ -7,7 +7,7 @@ import { changelogWarning } from '../scripts/check-changelog.js';
 const f = (path, extra = {}) => ({ path, mode: '100644', size: 100, text: 'hello', ...extra });
 
 test('plugin folder check: a normal repo passes', () => {
-  assert.deepEqual(checkFolder([f('README.md'), f('src/a.js'), f('docs/demo.gif', { size: 900 * 1024, text: false })]), []);
+  assert.deepEqual(checkFolder([f('README.md'), f('src/a.js'), f('docs/anim.gif', { size: 900 * 1024, text: false })]), []);
 });
 
 test('plugin folder check: flags what the directory blocks or holds', () => {

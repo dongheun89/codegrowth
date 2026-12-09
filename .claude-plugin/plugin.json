@@ -21,9 +21,6 @@
   "documentationUrl": "https://github.com/nolawi/codegrowth#readme",
   "supportUrl": "https://github.com/nolawi/codegrowth/issues",
   "privacyPolicyUrl": "https://github.com/nolawi/codegrowth#what-runs-on-your-machine",
-  "network": {
-    "hosts": []
-  },
   "userConfig": {
     "session_max_lines": {
       "type": "number",
