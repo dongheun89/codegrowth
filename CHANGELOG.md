@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `directory-plugin/`: a skills-only version of the plugin for the Claude plugin directory, which accepts hooks and scripts only from Verified organizations. Same `/codegrowth:snapshot` and `/codegrowth:prune` skills and prune-checker agent, using a `codegrowth` command installed from npm; no session warning. A test keeps it within the directory's file and tool rules and on the release version (#130).
+
 ### Fixed
 
 - Quote the prune skill description so the plugin directory reads it as a single value (#139).
